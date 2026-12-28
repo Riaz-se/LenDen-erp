@@ -1,572 +1,698 @@
-# LenDen ERP
-# MVP Scope & Acceptance Criteria
 
-**Project Name:** LenDen ERP  
-**Document Name:** MVP Scope & Acceptance Criteria  
-**Version:** 1.0  
-**Status:** Initial Draft  
+# LenDen — MVP Scope & Acceptance Criteria
+
+**Project Name:** LenDen  
+**Product Type:** Enterprise Inventory & POS Management System  
+**Tagline:** Smarter Business. Simpler Management.  
+**Document Version:** 2.0  
+**Status:** Draft — Pending Final Requirements Approval  
 **Last Updated:** 28 December 2026
 
 ---
 
-# 1. Introduction
+## 1. Introduction
 
-## 1.1 Purpose
+### 1.1 Purpose
 
 This document defines the Minimum Viable Product (MVP) scope and acceptance criteria for LenDen ERP.
 
-It identifies the essential features required for the first usable release and establishes conditions for determining whether those features are complete.
+It identifies the features that must be completed and the conditions that must be satisfied before the MVP can be considered ready for release.
 
-## 1.2 MVP Objective
+### 1.2 MVP Objective
 
-The primary objective is to develop a functional, secure, and user-friendly ERP and POS platform for retail and wholesale businesses.
+The objective is to develop a reliable Multi-Tenant SaaS ERP and POS platform for Retail and Wholesale businesses.
 
-The first release must allow a business to:
+The MVP must provide essential business operations, including:
 
-- Register and manage its company.
-- Manage employees and permissions.
-- Manage products.
-- Manage inventory.
-- Record purchases.
-- Process sales through POS.
-- Manage customers and suppliers.
-- Track payments and outstanding balances.
-- Manage basic expenses.
-- Generate essential business reports.
-- Manage subscription information.
-
-## 1.3 Target Business Types
-
-- Retail shops.
-- Wholesale businesses.
-- General stores.
-- Small and medium-sized trading businesses.
+- Business registration and onboarding
+- Company and branch management
+- User roles and permissions
+- Product management
+- Warehouse-level inventory
+- Purchase management
+- POS and sales management
+- Customer and supplier management
+- Basic accounting
+- Reports and analytics
+- Subscription management
+- Platform administration
 
 ---
 
-# 2. MVP Development Principles
+## 2. Confirmed Architecture Decisions
 
-1. Core business operations must work reliably.
-2. Tenant data isolation is mandatory.
-3. Security and permission enforcement must be implemented from the beginning.
-4. Financial and inventory records must remain consistent.
-5. The user interface must be responsive.
-6. All critical business operations must be tested.
-7. Advanced features should not delay the first usable release.
-8. The architecture must support future expansion.
+The following decisions are confirmed and must be followed during MVP development.
+
+### ADR-001: Multi-Tenant Database Architecture
+
+**Decision:** Shared Database + Shared Schema.
+
+Acceptance Criteria:
+
+- Multiple companies can use the same platform.
+- Every tenant-specific record is associated with the correct `company_id`.
+- Users can only access their authorized company's data.
+- Cross-company data access is prevented at the backend and API levels.
+- Tenant isolation applies to all business modules.
+- PostgreSQL Row-Level Security (RLS) may be implemented as an additional security layer.
+
+### ADR-002: Negative Stock Policy
+
+**Decision:** Negative Stock is Prohibited.
+
+Acceptance Criteria:
+
+- A sale cannot reduce stock below zero.
+- Available stock must be validated before checkout.
+- Concurrent sales cannot oversell available inventory.
+- Stock adjustments must follow authorization rules.
+- All stock changes must be recorded in stock movement history.
+
+### ADR-003: Warehouse Architecture
+
+**Decision:** Multiple Warehouses per Branch.
+
+Acceptance Criteria:
+
+- A company can have multiple branches.
+- A branch can have multiple warehouses.
+- Every warehouse belongs to one branch and company.
+- Product stock is tracked separately for each warehouse.
+- Stock transfers between warehouses are supported.
+- Warehouse-level inventory reports are available.
+
+### ADR-004: MVP Payment Methods
+
+**Decision:** Cash + bKash + Nagad + Bank.
+
+Acceptance Criteria:
+
+- All four payment methods are supported.
+- Users can record payments using these methods.
+- Payment records contain amount, method, date, and relevant transaction reference.
+- Multiple payment entries are supported.
+- Partial payments are supported.
+- Direct payment gateway/API integration is excluded from the MVP.
+
+### ADR-005: MVP Accounting Scope
+
+**Decision:** Basic Income, Expense, Due & Cash Summary.
+
+Acceptance Criteria:
+
+- Income records can be maintained.
+- Expense records can be created and categorized.
+- Customer outstanding balances can be tracked.
+- Supplier outstanding balances can be tracked.
+- Cash summaries can be calculated.
+- Payment methods remain distinguishable in financial summaries.
+- Full double-entry accounting and advanced general ledger functionality are excluded.
+
+### ADR-006: Trial Expiry Policy
+
+**Decision:** Read-only Access + Billing Access.
+
+Acceptance Criteria:
+
+- A 14-day trial starts after successful company onboarding.
+- Trial expiry is detected by the system.
+- Normal business write operations are blocked after expiry.
+- Historical business data remains accessible in read-only mode.
+- Business Owners retain billing and subscription management access.
+- Verified subscription payment restores normal permitted access.
+- Historical company data is not automatically deleted because of expiry.
 
 ---
 
-# 3. MVP Feature Scope
+## 3. MVP Feature Scope
 
-## 3.1 Authentication & Company Onboarding
-
-**Priority:** P0 - Critical
+### 3.1 Authentication & User Management
 
 Included Features:
 
-- Business owner registration.
-- Email verification.
-- User login and logout.
-- Password reset.
-- Company registration.
-- First branch creation.
-- Automatic 14-day free trial.
-- Company dashboard access.
-- Basic user profile management.
+- Business registration
+- Email verification
+- Secure login and logout
+- Password reset
+- User profile management
+- Employee invitation
+- Role assignment
+- Employee activation and deactivation
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- A user can register with valid information.
-- Duplicate registrations are handled correctly.
-- Email verification is enforced according to the onboarding policy.
-- A company is created successfully after onboarding.
-- The first branch is created.
-- The free trial starts with the correct duration.
-- Unauthorized users cannot access protected pages.
+- Users can register successfully.
+- Email verification is required.
+- Registered users can authenticate securely.
+- Users can reset forgotten passwords.
+- Authorized users can invite employees.
+- Unauthorized users cannot access protected features.
 
----
-
-## 3.2 Multi-Tenant Architecture
-
-**Priority:** P0 - Critical
+### 3.2 Multi-Tenant Company Management
 
 Included Features:
 
-- Company-based data ownership.
-- Tenant identification.
-- Tenant-level query restrictions.
-- Tenant-specific business records.
-- Company-level access restrictions.
+- Company registration
+- Company profile
+- Company settings
+- Tenant identification
+- Tenant-level data isolation
+- Company suspension and reactivation
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Every company-owned record is associated with the correct company.
-- Users can only access their own company's records.
-- Cross-tenant access attempts are denied.
-- Tenant isolation is enforced in backend services and APIs.
-- Tenant isolation tests pass.
+- A verified Business Owner can create a company.
+- Every company has a unique identity.
+- Company data remains isolated.
+- Unauthorized cross-company access is prevented.
+- Company suspension restricts business operations according to platform policy.
 
----
-
-## 3.3 User Roles & Permissions
-
-**Priority:** P0 - Critical
+### 3.3 Roles & Permissions
 
 Included Features:
 
-- Business Owner role.
-- Business Admin role.
-- Branch Manager role.
-- Salesperson / Cashier role.
-- Inventory Manager role.
-- Purchase Manager role.
-- Accountant role.
-- General Staff role.
-- Basic branch-level access control.
+- Platform Super Admin
+- Business Owner
+- Business Admin
+- Branch Manager
+- Salesperson / Cashier
+- Inventory Manager
+- Purchase Manager
+- Accountant
+- General Staff
+- Role-based permissions
+- Branch-level access control
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Authorized administrators can assign roles.
-- Users can only access permitted modules.
-- Unauthorized create, update, delete, approve, and export actions are rejected.
+- Each user receives an authorized role.
+- Users can only perform permitted operations.
 - Branch restrictions are enforced.
-- Deactivated employees cannot access protected operations.
+- Sensitive operations require appropriate permissions.
+- Permission changes are recorded in audit logs.
 
----
-
-## 3.4 Product Management
-
-**Priority:** P0 - Critical
+### 3.4 Branch & Warehouse Management
 
 Included Features:
 
-- Create products.
-- Update products.
-- View products.
-- Search and filter products.
-- Product categories.
-- SKU management.
-- Barcode management.
-- Purchase price.
-- Retail selling price.
-- Wholesale selling price.
-- Product status management.
+- Branch creation
+- Branch information management
+- Employee branch assignment
+- Multiple warehouses per branch
+- Warehouse information management
+- Warehouse activation and deactivation
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Authorized users can create products.
-- Required fields are validated.
-- Duplicate SKU and barcode values are handled according to company-level uniqueness rules.
-- Negative prices are rejected.
-- Products can be searched and filtered.
-- Historical product information remains available for existing transactions.
+- Companies can create multiple branches.
+- Branches can contain multiple warehouses.
+- Warehouses belong to the correct branch and company.
+- Employees can access only authorized branches and warehouses.
+- Stock operations identify the relevant warehouse.
 
----
-
-## 3.5 Inventory Management
-
-**Priority:** P0 - Critical
+### 3.5 Product Management
 
 Included Features:
 
-- Branch-level inventory.
-- Warehouse association.
-- Current stock overview.
-- Stock movement history.
-- Stock adjustments.
-- Low-stock alerts.
-- Out-of-stock alerts.
-- Basic stock transfer.
+- Product creation
+- Product update
+- Product search
+- SKU management
+- Barcode management
+- Category management
+- Brand management
+- Unit management
+- Product pricing
+- Product status management
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Inventory is maintained separately for applicable branches or warehouses.
-- Stock increases and decreases are recorded.
-- Every stock-changing operation creates a stock movement record.
-- Negative stock is prevented by default.
-- Unauthorized users cannot adjust inventory.
-- Stock quantities remain consistent with movement records.
+- Authorized users can create and update products.
+- Products belong to the correct company.
+- SKU uniqueness is enforced within a company.
+- Products can be searched by name, SKU, or barcode.
+- Purchase and selling prices cannot be negative.
+- Historical transaction references remain valid.
 
----
-
-## 3.6 Purchase Management
-
-**Priority:** P0 - Critical
+### 3.6 Inventory Management
 
 Included Features:
 
-- Supplier selection.
-- Purchase creation.
-- Purchase item management.
-- Purchase quantity and pricing.
-- Purchase receiving.
-- Partial receiving.
-- Purchase history.
-- Supplier payment recording.
-- Basic purchase return.
+- Warehouse-level stock tracking
+- Stock receiving
+- Stock deduction
+- Stock adjustment
+- Stock transfer
+- Stock movement history
+- Low-stock alerts
+- Inventory reports
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Users can create purchase records.
-- Purchase quantities and prices are validated.
-- Received quantities update the correct inventory.
+- Stock is maintained separately per product and warehouse.
+- Negative stock is prohibited.
+- Sales validate stock before checkout.
+- Concurrent operations cannot create negative stock.
+- Stock adjustments require authorization and a reason.
+- Transfers validate source stock.
+- Transfers update source and destination warehouses consistently.
+- Every confirmed stock operation generates movement history.
+- Returned products enter sellable inventory only after condition approval.
+
+### 3.7 Purchase Management
+
+Included Features:
+
+- Purchase creation
+- Supplier selection
+- Purchase item management
+- Purchase receiving
+- Partial purchase receiving
+- Purchase payment recording
+- Supplier balance tracking
+- Purchase history
+
+Acceptance Criteria:
+
+- Authorized users can create purchases.
+- Every purchase identifies its receiving warehouse.
 - Partial receiving is supported.
-- Supplier balances are updated correctly.
-- Purchase history remains accessible.
+- Ordered, received, and remaining quantities are tracked.
+- Only accepted received quantities update inventory.
+- Full and partial purchase payments are supported.
+- Supplier outstanding balances are calculated correctly.
+- Purchase history is preserved.
 
----
-
-## 3.7 POS & Sales Management
-
-**Priority:** P0 - Critical
+### 3.8 POS & Sales Management
 
 Included Features:
 
-- POS interface.
-- Product search.
-- Barcode search.
-- Shopping cart.
-- Quantity management.
-- Customer selection.
-- Walk-in customer support.
-- Discount handling.
-- Cash payment.
-- Basic payment recording.
-- Sales history.
-- Invoice generation.
-- Sales return.
+- POS interface
+- Product search
+- Barcode-based product selection
+- Shopping cart
+- Quantity management
+- Customer selection
+- Warehouse selection
+- Discount management
+- Sales calculation
+- Checkout
+- Invoice generation
+- Invoice printing
+- Sales history
+- Sales return
+- Refund and cancellation management
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Cashiers can add products to the cart.
-- Product availability is validated.
-- Cart totals are calculated correctly.
-- Discounts follow permission rules.
-- Payment information is validated.
-- Completed sales update inventory.
-- Duplicate checkout requests do not create duplicate sales.
+- Cashiers can add and remove products from the cart.
+- The system calculates the payable amount accurately.
+- The selected warehouse is identified.
+- Available stock is validated before checkout.
+- Negative stock is prevented.
+- Duplicate checkout requests cannot create duplicate sales.
 - Each completed sale has a unique invoice number.
-- Invoice can be viewed and printed.
-- Sales returns maintain appropriate financial and inventory records.
+- Multiple payment entries are supported.
+- Partial payment is supported.
+- Sales returns reference the original sale.
+- Returned quantities cannot exceed eligible quantities.
+- Refunds and cancellations follow authorization rules.
+- Historical sales records remain traceable.
 
----
-
-## 3.8 Customer Management
-
-**Priority:** P1 - High
+### 3.9 Customer Management
 
 Included Features:
 
-- Customer creation.
-- Customer information management.
-- Customer search.
-- Customer transaction history.
-- Customer payment recording.
-- Outstanding balance tracking.
-- Basic customer statements.
+- Customer creation
+- Customer update
+- Customer search
+- Customer transaction history
+- Customer payment recording
+- Customer due management
 
-### Acceptance Criteria
+Acceptance Criteria:
 
+- Customers belong to the correct company.
 - Authorized users can create and update customers.
-- Customer records belong to the correct company.
-- Customer payment records are maintained.
-- Outstanding balances reflect recorded transactions.
-- Customer history is accessible according to permissions.
+- Customer transaction history is available.
+- Customer due balances reflect sales, payments, returns, and adjustments.
+- Customer payment history is maintained.
 
----
-
-## 3.9 Supplier Management
-
-**Priority:** P1 - High
+### 3.10 Supplier Management
 
 Included Features:
 
-- Supplier creation.
-- Supplier information management.
-- Supplier search.
-- Supplier purchase history.
-- Supplier payment records.
-- Outstanding balance tracking.
+- Supplier creation
+- Supplier update
+- Supplier search
+- Supplier purchase history
+- Supplier payment recording
+- Supplier balance management
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Authorized users can manage suppliers.
-- Supplier records belong to the correct company.
-- Supplier transactions remain linked to the supplier.
-- Supplier balances update correctly after payments and returns.
+- Suppliers belong to the correct company.
+- Authorized users can manage supplier information.
+- Purchase history is available.
+- Supplier balances reflect purchases and payments.
+- Supplier payment history is maintained.
 
----
-
-## 3.10 Accounting & Expense Management
-
-**Priority:** P1 - High
+### 3.11 Basic Accounting & Expense Management
 
 Included Features:
 
-- Expense categories.
-- Expense creation.
-- Expense updates according to permissions.
-- Income recording.
-- Expense history.
-- Basic financial summary.
-- Customer and supplier outstanding balances.
+- Income records
+- Expense records
+- Expense categories
+- Customer due summary
+- Supplier due summary
+- Cash summary
+- Payment method summary
+- Basic financial reports
 
-### Acceptance Criteria
+Acceptance Criteria:
 
 - Authorized users can record expenses.
-- Expense amounts cannot be negative.
-- Expenses are associated with the correct company.
-- Financial calculations use decimal precision.
-- Financial summaries use consistent transaction data.
+- Expense records include amount, category, date, and responsible user.
+- Income and expense summaries are available.
+- Customer and supplier outstanding balances are available.
+- Cash summaries use recorded cash transactions and adjustments.
+- Cash, bKash, Nagad, and Bank amounts are distinguishable.
+- Financial records preserve historical transaction references.
 
----
+**MVP Limitation:**
 
-## 3.11 Branch Management
+The following are excluded:
 
-**Priority:** P1 - High
+- Full double-entry accounting
+- Advanced general ledger
+- Advanced financial statements
+- Complex tax accounting
 
-Included Features:
-
-- First branch creation.
-- Additional branch creation.
-- Branch information management.
-- Branch status management.
-- Branch employee assignment.
-- Branch-wise sales and inventory overview.
-
-### Acceptance Criteria
-
-- Each branch belongs to the correct company.
-- Branch codes are unique within a company.
-- Branch-specific permissions are enforced.
-- Branch reports only include authorized branch data.
-
----
-
-## 3.12 Dashboard & Reports
-
-**Priority:** P1 - High
+### 3.12 Employee Management
 
 Included Features:
 
-- Business dashboard.
-- Sales overview.
-- Purchase overview.
-- Product count.
-- Customer count.
-- Supplier count.
-- Current stock overview.
-- Expense overview.
-- Daily and monthly sales reports.
-- Basic inventory reports.
-- Basic financial reports.
+- Employee creation
+- Employee information
+- Role assignment
+- Branch assignment
+- Permission management
+- Employee activation and deactivation
+- Activity tracking
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Dashboard information reflects actual transaction data.
-- Users only see authorized information.
-- Report filters return correct results.
-- Branch-specific reports respect branch restrictions.
-- Report calculations are consistent with source records.
+- Authorized users can manage employees.
+- Employee roles and branch assignments are enforced.
+- Deactivated employees cannot access protected operations.
+- Relevant employee activities are auditable.
 
----
-
-## 3.13 Subscription Management
-
-**Priority:** P1 - High
+### 3.13 Dashboard & Reports
 
 Included Features:
 
-- 14-day free trial.
-- Subscription plan display.
-- Monthly subscription option.
-- Yearly subscription option.
-- Current subscription information.
-- Trial expiry information.
-- Subscription status.
-- Payment history.
-- Manual payment verification and activation.
+- Business dashboard
+- Sales summary
+- Purchase summary
+- Inventory summary
+- Low-stock information
+- Income and expense summary
+- Customer due summary
+- Supplier due summary
+- Branch-level summary
+- Sales reports
+- Purchase reports
+- Inventory reports
+- Financial reports
+- Date filtering
+- Report export
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Free trial duration is correctly maintained.
-- Subscription status is displayed accurately.
-- Paid subscription activation requires successful payment verification.
-- Expired subscriptions follow configured restrictions.
-- Subscription history is retained.
+- Dashboard information reflects recorded business transactions.
+- Reports respect company and branch permissions.
+- Inventory reports show warehouse-level stock.
+- Financial reports use recorded payments and adjustments.
+- Authorized users can filter relevant reports.
+- Exported data follows the same access restrictions as on-screen reports.
 
----
-
-## 3.14 Platform Super Admin
-
-**Priority:** P1 - High
+### 3.14 Subscription Management
 
 Included Features:
 
-- Platform administrator login.
-- Platform dashboard.
-- Company listing.
-- Company details.
-- Company activation and suspension.
-- Subscription plan management.
-- Platform activity monitoring.
+- 14-day free trial
+- Monthly subscription plan
+- Yearly subscription plan
+- Subscription status
+- Billing information
+- Payment history
+- Trial expiry notification
+- Subscription expiry notification
+- Subscription reactivation
 
-### Acceptance Criteria
+Acceptance Criteria:
 
-- Only authorized platform administrators can access platform administration.
-- Company management actions are recorded.
-- Platform permissions remain separate from company permissions.
-- Platform administrators can view platform-level subscription information.
+- Trial starts after onboarding completion.
+- Subscription status is tracked.
+- Business Owners can view subscription details.
+- Trial expiry blocks normal write operations.
+- Read-only access remains available.
+- Billing access remains available to the Business Owner.
+- Verified payment restores normal permitted access.
+- Historical data remains protected.
+
+### 3.15 Platform Super Admin
+
+Included Features:
+
+- Platform dashboard
+- Company management
+- Subscription plan management
+- Subscription status management
+- Platform user management
+- Platform audit logs
+
+Acceptance Criteria:
+
+- Platform Super Admin can manage platform-level operations.
+- Company suspension and reactivation are supported.
+- Subscription plans can be managed.
+- Platform actions are recorded in audit logs.
+- Platform administration does not automatically grant unrestricted access to tenant data.
+
+### 3.16 Audit Logs & Security
+
+Included Features:
+
+- User activity logging
+- Stock adjustment logs
+- Financial adjustment logs
+- Permission change logs
+- Subscription activity logs
+- Transaction history
+- Secure API authorization
+- Tenant isolation enforcement
+
+Acceptance Criteria:
+
+- Important business operations generate audit records.
+- Audit records identify the responsible user and timestamp.
+- Sensitive operations are traceable.
+- Normal business users cannot modify or delete audit records.
+- API endpoints enforce authentication and permissions.
+- Cross-company access is prevented.
 
 ---
 
-# 4. Features Excluded from Initial MVP
+## 4. MVP Payment Scope
 
-The following features are planned for future releases.
+The MVP supports the following payment methods:
 
-| Feature | Planned Release |
+| Payment Method | MVP Support |
 |---|---|
-| Native Android Application | Future |
-| Native iOS Application | Future |
-| Advanced Business Intelligence | Future |
-| AI-Based Sales Forecasting | Future |
-| Automated Payroll | Future |
-| Advanced Accounting & General Ledger | Future |
-| Automated Subscription Billing | Future |
-| Advanced Payment Gateway Integrations | Future |
-| Multi-Currency Financial Operations | Future |
-| Advanced Loyalty & Reward Programs | Future |
-| Advanced CRM Automation | Future |
-| Third-Party Marketplace Integrations | Future |
+| Cash | Yes |
+| bKash | Yes — Manual Recording |
+| Nagad | Yes — Manual Recording |
+| Bank | Yes — Manual Recording |
 
-These features may be reconsidered based on business priorities and customer requirements.
+Payment Requirements:
 
----
+- Full payment
+- Partial payment
+- Multiple payment entries
+- Payment history
+- Outstanding balance calculation
+- Payment method summaries
+- Authorized payment adjustments
 
-# 5. Global Acceptance Criteria
-
-The MVP will only be accepted when all the following conditions are satisfied:
-
-### Security
-
-- Authentication works correctly.
-- Passwords are securely stored.
-- Role-based permissions are enforced.
-- Tenant isolation tests pass.
-- Sensitive configuration is not exposed.
-
-### Functional Correctness
-
-- Core product operations work.
-- Sales and checkout work.
-- Purchase receiving updates inventory.
-- Stock movement history is maintained.
-- Customer and supplier balances are consistent.
-- Financial calculations are accurate.
-
-### Usability
-
-- Main pages are responsive.
-- Navigation is consistent.
-- Forms provide validation feedback.
-- POS operations are convenient.
-
-### Reliability
-
-- Critical transactions use appropriate database transaction handling.
-- Duplicate submissions are prevented where required.
-- Errors are handled safely.
-- Important actions are logged.
-
-### Testing
-
-- Critical business logic has automated tests.
-- Authentication and permission tests pass.
-- Tenant isolation tests pass.
-- Sales and inventory tests pass.
-- Purchase and financial tests pass.
-
-### Documentation
-
-- Project documentation is updated.
-- API documentation is available for implemented APIs.
-- Deployment instructions are available.
+**Excluded:** Direct payment gateway and automated payment API integrations.
 
 ---
 
-# 6. MVP Release Checklist
+## 5. MVP Subscription Scope
 
-Before the first MVP release:
-
-- [ ] Authentication and registration completed.
-- [ ] Multi-tenant isolation implemented and tested.
-- [ ] User roles and permissions implemented.
-- [ ] Product management completed.
-- [ ] Inventory management completed.
-- [ ] Purchase management completed.
-- [ ] POS and sales completed.
-- [ ] Invoice generation completed.
-- [ ] Customer management completed.
-- [ ] Supplier management completed.
-- [ ] Basic accounting and expenses completed.
-- [ ] Branch management completed.
-- [ ] Dashboard and essential reports completed.
-- [ ] Subscription management completed.
-- [ ] Platform administration completed.
-- [ ] Automated tests passed.
-- [ ] Security checks completed.
-- [ ] Database backup strategy configured.
-- [ ] Production deployment tested.
-- [ ] User documentation prepared.
-
----
-
-# 7. MVP Success Criteria
-
-The first release will be considered successful when:
-
-1. A business can register and complete onboarding.
-2. Company data remains isolated from other companies.
-3. Authorized employees can perform assigned tasks.
-4. Products and inventory can be managed accurately.
-5. Purchases can be recorded and received.
-6. Sales can be completed through POS.
-7. Invoices can be generated.
-8. Customer and supplier balances can be tracked.
-9. Essential business reports display accurate information.
-10. The platform operates reliably in a production environment.
-
----
-
-# 8. Future Release Strategy
-
-After the MVP release, future versions may introduce:
-
-- Advanced accounting.
-- Improved financial reporting.
-- Automated subscription billing.
-- Advanced inventory forecasting.
-- Mobile applications.
-- Business intelligence.
-- Industry-specific modules.
-- Third-party integrations.
-
-Future releases must maintain compatibility with existing business data and tenant isolation requirements.
-
----
-
-# 9. Document Status
-
-| Item | Details |
+| Feature | MVP Support |
 |---|---|
-| Document | MVP Scope & Acceptance Criteria |
-| Project | LenDen ERP |
-| Version | 1.0 |
-| Status | Initial Draft |
-| Owner | LenDen ERP Project Team |
-| Last Updated | 28 December 2026 |
+| 14-day free trial | Yes |
+| Monthly plan | Yes |
+| Yearly plan | Yes |
+| Trial expiry detection | Yes |
+| Read-only access after expiry | Yes |
+| Billing access after expiry | Yes |
+| Historical data retention | Yes |
+| Payment verification and reactivation | Yes |
+| Advanced automated recurring billing | No |
+
+Subscription plan pricing and individual plan limits will be finalized separately.
 
 ---
 
-**End of Document**
+## 6. Out of Scope for MVP
+
+The following features are excluded from the initial MVP:
+
+1. Full double-entry accounting
+2. Advanced general ledger
+3. Automated payment gateway integration
+4. Advanced payroll management
+5. E-commerce marketplace
+6. Advanced manufacturing and production
+7. Multi-currency accounting
+8. Advanced tax and VAT automation
+9. Franchise management
+10. Advanced business intelligence
+11. Automated recurring billing
+12. Complex external integrations
+
+These features may be introduced in future development phases.
+
+---
+
+## 7. Global MVP Acceptance Criteria
+
+The MVP will be considered functionally acceptable only when all applicable criteria below are satisfied.
+
+### 7.1 Security
+
+- Tenant isolation is enforced.
+- Unauthorized cross-company access is prevented.
+- Role-based permissions work correctly.
+- Branch-level restrictions are enforced.
+- Sensitive operations are auditable.
+
+### 7.2 Inventory Integrity
+
+- Warehouse-level stock is accurate.
+- Negative stock is impossible through supported operations.
+- Concurrent sales cannot oversell inventory.
+- Stock movements are traceable.
+- Stock transfers maintain consistent balances.
+
+### 7.3 Financial Integrity
+
+- Sales totals are accurate.
+- Purchase totals are accurate.
+- Partial payments are supported.
+- Multiple payment entries are supported.
+- Customer and supplier balances are accurate.
+- Financial adjustments are traceable.
+
+### 7.4 Transaction Integrity
+
+- Duplicate checkout is prevented.
+- Sales and inventory updates remain consistent.
+- Purchase receiving and inventory updates remain consistent.
+- Stock transfers update both warehouses consistently.
+- Failed transactions do not leave partial or inconsistent records.
+
+### 7.5 Subscription Integrity
+
+- Trial activation occurs after onboarding.
+- Trial expiry is enforced.
+- Expired companies cannot perform normal write operations.
+- Read-only and billing access remain available as specified.
+- Verified payment restores permitted operations.
+
+### 7.6 Usability
+
+- Core workflows are understandable.
+- Validation messages are clear.
+- The interface is responsive.
+- Users can access features according to their roles.
+
+### 7.7 Reporting
+
+- Reports use accurate transaction data.
+- Reports respect tenant and branch restrictions.
+- Inventory reports use warehouse-level records.
+- Financial reports distinguish payment methods.
+
+---
+
+## 8. MVP Release Checklist
+
+Before MVP release, the following must be completed:
+
+- [ ] Authentication and registration
+- [ ] Email verification
+- [ ] Company onboarding
+- [ ] Multi-tenant data isolation
+- [ ] Role-based permissions
+- [ ] Branch management
+- [ ] Multiple warehouses per branch
+- [ ] Product management
+- [ ] Warehouse-level inventory
+- [ ] Negative stock prevention
+- [ ] Concurrent checkout protection
+- [ ] Stock movement history
+- [ ] Stock transfers
+- [ ] Purchase management
+- [ ] Partial purchase receiving
+- [ ] POS and sales
+- [ ] Duplicate checkout prevention
+- [ ] Invoice generation
+- [ ] Sales returns and refunds
+- [ ] Customer management
+- [ ] Supplier management
+- [ ] Cash, bKash, Nagad, and Bank payment recording
+- [ ] Partial and multiple payments
+- [ ] Basic accounting and expenses
+- [ ] Customer and supplier due tracking
+- [ ] Employee management
+- [ ] Dashboard and reports
+- [ ] Subscription management
+- [ ] Trial expiry restrictions
+- [ ] Read-only and billing access after trial expiry
+- [ ] Platform Super Admin
+- [ ] Audit logs
+- [ ] Security testing
+- [ ] Automated tests
+- [ ] Deployment readiness
+- [ ] Documentation
+
+---
+
+## 9. MVP Completion Definition
+
+The LenDen MVP will be considered complete when:
+
+1. All approved MVP features are implemented.
+2. All critical acceptance criteria pass.
+3. Tenant isolation and authorization tests pass.
+4. Inventory and financial integrity tests pass.
+5. Subscription expiry restrictions work correctly.
+6. Critical user workflows pass testing.
+7. No unresolved critical security or data integrity issues remain.
+8. Deployment and operational documentation are available.
+
+---
+
+## 10. Document Status
+
+**Document:** MVP Scope & Acceptance Criteria  
+**Version:** 2.0  
+**Status:** Draft — Pending Final Requirements Approval  
+**Project:** LenDen ERP
+
+This document will be reviewed alongside the FRS, Business Rules, Feature Specification, and Requirements Review Report before final Phase 01 approval.
