@@ -1,571 +1,519 @@
-# LenDen ERP
-# Business Rules Specification
 
-**Project Name:** LenDen ERP  
-**Document Name:** Business Rules Specification  
-**Version:** 1.0  
-**Status:** Initial Draft  
+# LenDen — Business Rules
+
+**Project Name:** LenDen  
+**Product Type:** Enterprise Inventory & POS Management System  
+**Tagline:** Smarter Business. Simpler Management.  
+**Document Version:** 2.0  
+**Status:** Draft — Pending Final Requirements Approval  
 **Last Updated:** 28 December 2026
 
 ---
 
 ## 1. Introduction
 
-### 1.1 Purpose
+This document defines the business rules that govern the LenDen ERP platform.
 
-This document defines the business rules that govern the operations of the LenDen ERP platform.
+These rules ensure consistent business operations, secure tenant data isolation, accurate inventory management, reliable financial records, and controlled access across the platform.
 
-These rules ensure consistent business operations, accurate financial records, inventory control, user authorization, and secure multi-tenant data management.
-
-### 1.2 Scope
-
-The business rules apply to:
-
-- Platform Administration
-- Company Registration
-- User Management
-- Role & Permissions
-- Product Management
-- POS & Sales
-- Inventory Management
-- Purchase Management
-- Customer Management
-- Supplier Management
-- Accounting & Expenses
-- Employee Management
-- Branch Management
-- Reports & Analytics
-- Subscription Management
+All modules and business workflows must follow these rules.
 
 ---
 
-## 2. Platform & Tenant Rules
+## 2. Platform & Multi-Tenant Rules
 
-### BR-001: Multi-Tenant Architecture
+**BR-001:** LenDen must operate as a Multi-Tenant SaaS platform.
 
-LenDen must operate as a multi-tenant SaaS platform.
+**BR-002:** Multiple independent companies may use the same platform.
 
-### BR-002: Tenant Data Isolation
+**BR-003:** The system must use a Shared Database + Shared Schema architecture.
 
-Each company must only access its own business data.
+**BR-004:** Tenant-specific records must be associated with the relevant `company_id`.
 
-### BR-003: Tenant Identification
+**BR-005:** A user must only access data belonging to their authorized company.
 
-Every company-owned business record must be associated with the appropriate company.
+**BR-006:** Tenant isolation must be enforced at the backend, API, and database query levels where applicable.
 
-### BR-004: Cross-Tenant Protection
+**BR-007:** Users must not access another company's data by manipulating URLs, IDs, API requests, or query parameters.
 
-A user from one company must never access or modify another company's private records.
+**BR-008:** Platform-level data must remain separate from tenant-specific business data.
 
-### BR-005: Company Ownership
+**BR-009:** Platform Super Admin may manage platform-level operations but must not automatically receive unrestricted access to private business data.
 
-Every newly registered company must have an authorized Business Owner.
+**BR-010:** Every company must have its own independent business configuration, branches, employees, products, customers, suppliers, inventory, and financial records.
 
-### BR-006: Company Status
+**BR-011:** Deleting or suspending one company must not affect another company's data.
 
-A company may have the following statuses:
-
-- Active
-- Suspended
-- Inactive
-
-Company access must follow its current platform status.
+**BR-012:** PostgreSQL Row-Level Security (RLS) may be implemented as an additional tenant isolation layer.
 
 ---
 
 ## 3. Registration & Authentication Rules
 
-### BR-007: Business Registration
+**BR-013:** A business owner must register an account before creating a company.
 
-A new business must provide the required owner and company information before completing registration.
+**BR-014:** Email verification must be completed before account activation.
 
-### BR-008: Email Verification
+**BR-015:** A company must complete its required onboarding information before normal business operations begin.
 
-The registered email address must be verified according to the platform's verification process.
+**BR-016:** The first registered business owner becomes the initial owner and administrator of that company.
 
-### BR-009: Initial Branch
+**BR-017:** Each company must have at least one active owner or authorized administrator.
 
-A newly registered company must create its first branch during onboarding.
+**BR-018:** Users must authenticate before accessing protected system features.
 
-### BR-010: Trial Activation
+**BR-019:** Passwords must be securely hashed and never stored as plain text.
 
-A successful company onboarding process must activate a 14-day free trial.
+**BR-020:** Users must be able to reset forgotten passwords through a secure verification process.
 
-### BR-011: Initial Company Administrator
+**BR-021:** Login attempts and sensitive authentication activities should be logged.
 
-The registering Business Owner must receive initial administrative access to their company.
-
-### BR-012: Authentication
-
-Only authorized and active users may access protected business operations.
+**BR-022:** Suspended or inactive users must not access protected business operations.
 
 ---
 
 ## 4. User Roles & Permission Rules
 
-### BR-013: Role-Based Access
+**BR-023:** The platform must support role-based access control (RBAC).
 
-Every company user must have an assigned role.
+**BR-024:** The system must support the following primary roles:
 
-### BR-014: Permission Validation
+1. Platform Super Admin
+2. Business Owner
+3. Business Admin
+4. Branch Manager
+5. Salesperson / Cashier
+6. Inventory Manager
+7. Purchase Manager
+8. Accountant
+9. General Staff
 
-The system must validate permissions before allowing restricted operations.
+**BR-025:** Each role must have predefined permissions.
 
-### BR-015: Branch-Level Restrictions
+**BR-026:** Business Owners may manage their company's users, branches, settings, and subscription.
 
-Users assigned to specific branches must only access authorized branch data.
+**BR-027:** Business Admins may manage authorized company operations.
 
-### BR-016: Owner Authorization
+**BR-028:** Branch Managers must be restricted to their assigned branch unless additional permissions are granted.
 
-Only authorized company administrators may manage company-level settings and user access.
+**BR-029:** Employees must only access modules permitted by their assigned roles and permissions.
 
-### BR-017: Employee Deactivation
+**BR-030:** Users must not grant themselves additional permissions.
 
-Deactivated employees must not be allowed to access protected company operations.
+**BR-031:** Sensitive actions such as financial adjustments, stock adjustments, and record deletion must require appropriate permissions.
 
-### BR-018: Platform Administration Separation
+**BR-032:** The system should support custom permissions where required.
 
-Platform Super Admin permissions must remain separate from company-level administrative permissions.
-
----
-
-## 5. Product Management Rules
-
-### BR-019: Product Ownership
-
-Every product must belong to a specific company.
-
-### BR-020: Product Identification
-
-Products must have a unique identifier within their company.
-
-### BR-021: SKU Uniqueness
-
-A product SKU must be unique within its company when provided.
-
-### BR-022: Barcode Uniqueness
-
-A product barcode must be unique within its company when provided.
-
-### BR-023: Product Pricing
-
-Purchase price and selling price must not be negative.
-
-### BR-024: Product Deactivation
-
-Products with historical transactions must not be permanently deleted if doing so would damage transaction history.
-
-### BR-025: Product Variants
-
-If product variants are enabled, each variant must maintain its own applicable SKU, barcode, and pricing information.
+**BR-033:** Permission changes must be recorded in the audit log.
 
 ---
 
-## 6. Inventory Management Rules
+## 5. Company & Branch Rules
 
-### BR-026: Branch-Level Inventory
+**BR-034:** Each company must have a unique company identity within the platform.
 
-Inventory quantities must be maintained separately for each applicable branch or warehouse.
+**BR-035:** A company may operate one or multiple branches.
 
-### BR-027: Stock Movement History
+**BR-036:** Each branch must belong to exactly one company.
 
-Every stock-changing operation must generate an appropriate stock movement record.
+**BR-037:** A branch must not access another company's branch data.
 
-### BR-028: Stock Increase
+**BR-038:** Each branch must have its own business information and operational configuration.
 
-Received purchases and authorized stock adjustments may increase inventory.
+**BR-039:** A branch may have multiple warehouses.
 
-### BR-029: Stock Decrease
+**BR-040:** Each warehouse must belong to one specific branch and company.
 
-Sales, approved returns to suppliers, and authorized adjustments may decrease inventory.
+**BR-041:** Employees may be assigned to one or multiple authorized branches according to their permissions.
 
-### BR-030: Negative Stock
+**BR-042:** Branch-level access restrictions must be enforced in all relevant modules.
 
-Negative inventory must not be allowed by default.
-
-Any future negative-stock policy must be explicitly configurable and permission-controlled.
-
-### BR-031: Stock Adjustment
-
-Only authorized users may perform manual stock adjustments.
-
-### BR-032: Stock Transfer
-
-Stock transfers must maintain separate records for the sending and receiving locations.
-
-### BR-033: Transfer Confirmation
-
-Transferred stock must not be treated as fully received at the destination until the receiving process is confirmed.
-
-### BR-034: Stock Accuracy
-
-Inventory quantities must remain consistent with recorded stock movements.
+**BR-043:** Branches with historical transactions must not be permanently deleted without an appropriate data retention and archival process.
 
 ---
 
-## 7. Sales & POS Rules
+## 6. Product Management Rules
 
-### BR-035: Sales Company Ownership
+**BR-044:** Every product must belong to a specific company.
 
-Every sales transaction must belong to the company that created it.
+**BR-045:** Product names and SKU codes must follow company-level uniqueness rules.
 
-### BR-036: Sales Branch
+**BR-046:** Each product should have a unique SKU within its company.
 
-Every sale must be associated with an authorized branch.
+**BR-047:** Products may belong to categories and brands.
 
-### BR-037: Product Availability
+**BR-048:** Products may have purchase prices and selling prices.
 
-A sale must validate product availability before confirming the transaction.
+**BR-049:** Product prices must not be negative.
 
-### BR-038: Sales Quantity
+**BR-050:** Products may support barcode-based identification.
 
-Sales quantity must be greater than zero.
+**BR-051:** Products may have units of measurement.
 
-### BR-039: Sales Pricing
+**BR-052:** The system should support product variations where applicable.
 
-The applicable selling price must be recorded in the sales transaction.
+**BR-053:** A product must not be permanently deleted if it is referenced by historical transactions.
 
-Historical sales prices must not change when the product's current price changes.
+**BR-054:** Inactive products must not be available for new sales or purchases unless explicitly permitted.
 
-### BR-040: Discount Authorization
+---
 
-Discounts must follow configured business rules and user permissions.
+## 7. Inventory & Warehouse Rules
 
-### BR-041: Sales Completion
+**BR-055:** Inventory must be tracked separately for each product and warehouse.
 
-A sale must not be considered completed until its required transaction validations succeed.
+**BR-056:** A product's stock quantity must not be treated as one universal quantity across all branches and warehouses.
 
-### BR-042: Inventory Deduction
+**BR-057:** The system must calculate available stock using warehouse-level inventory records.
 
-Completed sales must update the relevant branch or warehouse inventory.
+**BR-058:** Negative stock is strictly prohibited.
 
-### BR-043: Payment Recording
+**BR-059:** A sale must not reduce available stock below zero.
 
-Every recorded payment must be associated with its relevant sales transaction.
+**BR-060:** Stock availability must be validated during checkout.
 
-### BR-044: Partial Payment
+**BR-061:** Stock validation must handle concurrent sales to prevent overselling.
 
-If credit or partial payments are enabled, the system must track paid and outstanding amounts separately.
+**BR-062:** Stock changes must create corresponding stock movement records.
 
-### BR-045: Invoice Generation
+**BR-063:** Stock movements must record the product, warehouse, quantity, movement type, reference, date, and responsible user where applicable.
 
-Each completed sale must have a unique invoice number within the applicable company or configured numbering scope.
+**BR-064:** Stock adjustments must require appropriate permissions and a recorded reason.
 
-### BR-046: Sales Return
+**BR-065:** Stock transfers must identify both the source and destination warehouses.
 
-Sales returns must reference the original sale whenever applicable.
+**BR-066:** A stock transfer must reduce the source warehouse quantity and increase the destination warehouse quantity consistently.
 
-### BR-047: Return Stock
+**BR-067:** Stock transfer operations must be recorded in stock movement history.
 
-Returned products must only be added back to sellable inventory after the return has been inspected and approved according to business policy.
+**BR-068:** Stock receiving from purchases must update the relevant warehouse inventory.
 
-### BR-048: Transaction Protection
+**BR-069:** Returned sale items may increase inventory only after the return is approved and the item's condition is confirmed suitable for resale.
 
-Completed sales must not be silently overwritten or deleted.
+**BR-070:** Damaged or unsellable returned products must not be added to available sellable stock.
 
-Corrections must use appropriate return, cancellation, or adjustment records.
+**BR-071:** Historical stock movement records must not be silently modified or deleted.
 
 ---
 
 ## 8. Purchase Management Rules
 
-### BR-049: Purchase Company Ownership
+**BR-072:** Every purchase must belong to a specific company.
 
-Every purchase transaction must belong to a specific company.
+**BR-073:** A purchase must reference a valid supplier where applicable.
 
-### BR-050: Supplier Association
+**BR-074:** A purchase must contain one or more purchase items.
 
-A purchase must reference a valid supplier when supplier-based purchasing is used.
+**BR-075:** Purchase quantities and prices must be greater than zero.
 
-### BR-051: Purchase Quantity
+**BR-076:** Purchase records must identify the receiving branch and warehouse.
 
-Purchase quantities must be greater than zero.
+**BR-077:** The system must support partial purchase receiving.
 
-### BR-052: Purchase Price
+**BR-078:** Only the quantity actually received and accepted may be added to inventory.
 
-Purchase prices must not be negative.
+**BR-079:** The system must track ordered, received, and remaining quantities separately.
 
-### BR-053: Purchase Receiving
+**BR-080:** A purchase must not be marked fully received until all required quantities have been received or otherwise resolved.
 
-Inventory must increase according to the actual accepted quantity of received products.
+**BR-081:** Purchase payments may be partial or complete.
 
-### BR-054: Partial Receiving
+**BR-082:** Outstanding purchase amounts must be reflected in supplier balances.
 
-The system must support recording partially received purchase orders.
-
-### BR-055: Purchase Payment
-
-Supplier payments must be recorded against the appropriate purchase or supplier account.
-
-### BR-056: Purchase Return
-
-Purchase returns must reference the original purchase or applicable receiving record.
-
-### BR-057: Purchase History
-
-Completed purchase records must retain their historical transaction information.
+**BR-083:** Purchase cancellations and adjustments must follow authorized approval rules.
 
 ---
 
-## 9. Customer Management Rules
+## 9. POS & Sales Rules
 
-### BR-058: Customer Ownership
+**BR-084:** Every sale must belong to a specific company and branch.
 
-Every customer record must belong to a specific company.
+**BR-085:** A sale must contain at least one valid product item.
 
-### BR-059: Customer Identification
+**BR-086:** Product quantities must be greater than zero.
 
-Customer phone numbers and other identifying information may be used to search for existing customer records within the company.
+**BR-087:** The system must validate product availability before confirming a sale.
 
-### BR-060: Customer Credit
+**BR-088:** A sale must not be completed if it causes negative stock.
 
-Credit sales must be permitted only according to company policy and user permissions.
+**BR-089:** The system must prevent duplicate checkout processing.
 
-### BR-061: Customer Balance
+**BR-090:** Each sale must have a unique transaction or invoice number within its company.
 
-Customer outstanding balances must reflect recorded sales, payments, and approved adjustments.
+**BR-091:** The system must calculate subtotal, discount, tax where applicable, and final payable amount accurately.
 
-### BR-062: Customer Payments
+**BR-092:** Discounts must follow the user's assigned permissions and company settings.
 
-Every customer payment must be recorded with its date, amount, method, and related account information.
+**BR-093:** A sale must record the responsible cashier or employee.
 
-### BR-063: Customer History
+**BR-094:** Completed sales must create corresponding inventory movements.
 
-Customer transaction history must remain available according to the user's permissions.
+**BR-095:** Completed sales must retain their historical transaction details.
 
----
+**BR-096:** Sales returns must reference the original sale whenever applicable.
 
-## 10. Supplier Management Rules
+**BR-097:** Returned quantities must not exceed the eligible quantity from the original sale, considering previous returns.
 
-### BR-064: Supplier Ownership
+**BR-098:** Sales returns must record the returned items, quantities, reason, and responsible user.
 
-Every supplier record must belong to a specific company.
+**BR-099:** Refunds and financial adjustments must follow authorized permissions.
 
-### BR-065: Supplier Balance
-
-Supplier balances must reflect purchases, payments, purchase returns, and approved adjustments.
-
-### BR-066: Supplier Payments
-
-Every supplier payment must maintain an appropriate transaction record.
-
-### BR-067: Supplier History
-
-Historical supplier transactions must remain accessible for authorized users.
+**BR-100:** Sales cancellation must not silently remove historical transaction records.
 
 ---
 
-## 11. Accounting & Financial Rules
+## 10. Payment Rules
 
-### BR-068: Financial Precision
+**BR-101:** The MVP must support the following payment methods:
 
-Financial calculations must use decimal-based precision.
+1. Cash
+2. bKash
+3. Nagad
+4. Bank
 
-### BR-069: Transaction Records
+**BR-102:** The MVP must record and track payments without requiring direct payment gateway or API integration.
 
-Every financial transaction must maintain its amount, date, transaction type, and relevant reference.
+**BR-103:** Every payment must reference its relevant sale, purchase, expense, or financial transaction.
 
-### BR-070: Expense Ownership
+**BR-104:** The system must support full and partial payments.
 
-Every expense must belong to a specific company.
+**BR-105:** A transaction may contain multiple payment entries.
 
-### BR-071: Expense Categorization
+**BR-106:** Each payment entry must record the amount, payment method, date, and responsible user where applicable.
 
-Expenses must be assigned to an appropriate expense category.
+**BR-107:** Payment amounts must not be negative.
 
-### BR-072: Expense Authorization
+**BR-108:** The total recorded payment must not exceed the authorized payable amount unless the transaction explicitly supports advance or overpayment handling.
 
-Only authorized users may create, approve, or modify expenses according to their permissions.
+**BR-109:** Outstanding amounts must be calculated accurately.
 
-### BR-073: Income Recording
+**BR-110:** Customer due balances must be updated after relevant sales, payments, and approved returns.
 
-Additional business income must be recorded separately from sales revenue where appropriate.
+**BR-111:** Supplier balances must be updated after purchases, payments, and approved adjustments.
 
-### BR-074: Profit Calculation
+**BR-112:** Payment records must retain their transaction history.
 
-Profit calculations must use clearly defined revenue and cost rules.
-
-### BR-075: Historical Financial Records
-
-Financial transactions must not be silently deleted or modified after completion.
-
-Corrections must preserve an appropriate audit trail.
-
-### BR-076: Payment Consistency
-
-Recorded payments must not exceed the applicable outstanding amount unless an explicitly supported advance or overpayment process is used.
+**BR-113:** Payment corrections must be performed through authorized adjustment or reversal procedures rather than silently overwriting historical records.
 
 ---
 
-## 12. Branch Management Rules
+## 11. Customer Management Rules
 
-### BR-077: Branch Ownership
+**BR-114:** Every customer must belong to a specific company.
 
-Every branch must belong to one company.
+**BR-115:** Customer information must remain isolated between companies.
 
-### BR-078: Branch Identification
+**BR-116:** The system should support customer contact information and transaction history.
 
-Branch codes must be unique within their company.
+**BR-117:** Customer balances must reflect sales, payments, returns, and adjustments.
 
-### BR-079: Initial Branch
+**BR-118:** Customer due amounts must be calculated from relevant outstanding transactions.
 
-Every newly onboarded company must have at least one initial branch.
+**BR-119:** Customer payments must be recorded with payment method and transaction reference.
 
-### BR-080: Branch Deactivation
-
-A branch with historical transactions must not be permanently deleted if doing so would compromise business records.
-
-### BR-081: Branch-Level Transactions
-
-Sales, inventory, purchases, and other applicable operations must reference their relevant branch.
-
-### BR-082: Branch Reporting
-
-Branch reports must only include records belonging to the selected authorized branch.
+**BR-120:** Customer records with historical transactions must not be permanently deleted without an appropriate archival process.
 
 ---
 
-## 13. Employee Management Rules
+## 12. Supplier Management Rules
 
-### BR-083: Employee Ownership
+**BR-121:** Every supplier must belong to a specific company.
 
-Every employee record must belong to a specific company.
+**BR-122:** Supplier information must remain isolated between companies.
 
-### BR-084: Employee Role
+**BR-123:** The system should maintain supplier contact and purchase history.
 
-An employee must have an assigned role before accessing restricted business operations.
+**BR-124:** Supplier balances must reflect purchases, payments, and approved adjustments.
 
-### BR-085: Employee Branch Assignment
+**BR-125:** Supplier payments must reference the relevant supplier and financial transaction.
 
-Employee access must follow assigned branch permissions.
-
-### BR-086: Employee Deactivation
-
-Deactivated employees must lose access to protected company operations.
-
-### BR-087: Activity History
-
-Important employee activities must maintain appropriate audit records.
+**BR-126:** Supplier records with historical transactions must not be permanently deleted without an appropriate archival process.
 
 ---
 
-## 14. Subscription & Billing Rules
+## 13. Basic Accounting & Expense Rules
 
-### BR-088: Trial Duration
+**BR-127:** The MVP accounting module must support basic income, expense, due, and cash summaries.
 
-The standard free trial duration must be 14 days.
+**BR-128:** Full double-entry accounting and advanced general ledger functionality are outside the MVP scope.
 
-### BR-089: Trial Start
+**BR-129:** Income records must be linked to relevant business transactions where applicable.
 
-The free trial must begin after successful company onboarding.
+**BR-130:** Expense records must belong to a specific company and branch where applicable.
 
-### BR-090: Subscription Plans
+**BR-131:** Every expense must include an amount, category, date, and responsible user.
 
-The platform must support configurable monthly and yearly subscription plans.
+**BR-132:** Expense amounts must be greater than zero.
 
-### BR-091: Subscription Activation
+**BR-133:** Expense records must support descriptions and optional attachments where applicable.
 
-A paid subscription must only become active after the required payment verification.
+**BR-134:** Cash summaries must be calculated from recorded cash transactions and relevant adjustments.
 
-### BR-092: Subscription Expiry
+**BR-135:** Cash, bKash, Nagad, and Bank transactions must remain distinguishable in financial summaries.
 
-Expired subscriptions must follow the platform's configured access restrictions.
+**BR-136:** Customer dues and supplier outstanding balances must be included in relevant financial reports.
 
-### BR-093: Subscription Renewal
+**BR-137:** Financial records must not be silently deleted or modified.
 
-Authorized company owners must be able to renew subscriptions.
-
-### BR-094: Subscription History
-
-Subscription and payment history must be retained.
-
-### BR-095: Suspension & Reactivation
-
-Platform administrators must be able to suspend and reactivate company access according to platform policy.
-
-### BR-096: Subscription Plan Limits
-
-Plan-based usage limits and feature restrictions must be enforced where configured.
+**BR-138:** Financial corrections must follow authorized adjustment procedures.
 
 ---
 
-## 15. Reports & Data Export Rules
+## 14. Employee Management Rules
 
-### BR-097: Report Authorization
+**BR-139:** Every employee must belong to a specific company.
 
-Users must only access reports permitted by their roles.
+**BR-140:** Employees must be assigned appropriate roles and permissions.
 
-### BR-098: Branch Report Restrictions
+**BR-141:** Employees may be assigned to authorized branches.
 
-Branch-restricted users must only view reports for their authorized branches.
+**BR-142:** Employee access must be restricted according to assigned roles and branch permissions.
 
-### BR-099: Report Accuracy
+**BR-143:** Deactivated employees must not access protected business operations.
 
-Reports must be generated using verified and consistent transaction data.
+**BR-144:** Employee activity must be logged for important business operations.
 
-### BR-100: Data Export
-
-Exported reports must follow the same authorization and tenant-isolation rules as normal application views.
+**BR-145:** Employee records with historical transactions must retain the relevant transaction references.
 
 ---
 
-## 16. Audit & System Rules
+## 15. Subscription & Trial Rules
 
-### BR-101: Audit Logging
+**BR-146:** LenDen must support a 14-day free trial for eligible new companies.
 
-Important business activities must be recorded in an audit log.
+**BR-147:** The free trial must begin after successful completion of company onboarding.
 
-### BR-102: Audit Information
+**BR-148:** Each company must have an identifiable subscription status.
 
-Audit records should include:
+**BR-149:** The platform must support monthly and yearly subscription plans.
 
-- User
-- Company
-- Action
-- Related record
-- Timestamp
-- Relevant change information
+**BR-150:** Subscription plans may define feature access, usage limits, and other plan restrictions.
 
-### BR-103: Audit Protection
+**BR-151:** The Business Owner must be able to view subscription information and billing history.
 
-Ordinary users must not be able to modify or delete protected audit records.
+**BR-152:** The system must notify the company about upcoming trial or subscription expiry where applicable.
 
-### BR-104: Timezone
+**BR-153:** After trial expiry, normal business write operations must be blocked.
 
-The system must store timestamps consistently and display dates and times according to the configured timezone.
+**BR-154:** After trial expiry, the company must retain read-only access to its historical business data.
 
-### BR-105: Duplicate Prevention
+**BR-155:** The Business Owner must retain access to billing and subscription management features after trial expiry.
 
-Critical operations must use appropriate validation or idempotency controls to prevent accidental duplicate processing.
+**BR-156:** Historical company data must not be automatically deleted because of trial or subscription expiry.
 
----
+**BR-157:** Verified subscription payment must restore the company's normal permitted access.
 
-## 17. General Business Rules
+**BR-158:** Suspended subscriptions must not permit unauthorized business write operations.
 
-1. All company business data must remain tenant-isolated.
-2. Every restricted operation must validate user permissions.
-3. Every relevant transaction must reference its company.
-4. Branch-specific operations must respect branch access.
-5. Inventory changes must maintain stock movement history.
-6. Financial calculations must maintain accuracy.
-7. Historical transaction records must be preserved.
-8. Critical operations must use appropriate database transaction handling.
-9. Important activities must maintain audit records.
-10. Subscription restrictions must be enforced according to platform policy.
+**BR-159:** Platform Super Admin must be able to manage subscription plans and company subscription status.
 
 ---
 
-## 18. Document Status
+## 16. Reports & Analytics Rules
 
-| Item | Details |
-|---|---|
-| Document | Business Rules Specification |
-| Project | LenDen ERP |
-| Version | 1.0 |
-| Status | Initial Draft |
-| Owner | LenDen ERP Project Team |
-| Last Updated | 28 December 2026 |
+**BR-160:** Reports must only contain data the requesting user is authorized to access.
+
+**BR-161:** Company-level reports must not include another company's data.
+
+**BR-162:** Branch-level reports must respect branch access restrictions.
+
+**BR-163:** Sales reports must use recorded sales transactions.
+
+**BR-164:** Inventory reports must use warehouse-level stock records.
+
+**BR-165:** Purchase reports must reflect actual ordered and received quantities.
+
+**BR-166:** Financial reports must use recorded payments, expenses, dues, and approved adjustments.
+
+**BR-167:** Report filters should support relevant date ranges, branches, products, and transaction types.
+
+**BR-168:** Exported reports must follow the same permission and tenant isolation rules as on-screen reports.
 
 ---
 
-**End of Document**
+## 17. Audit Log & Security Rules
+
+**BR-169:** Important business operations must generate audit log entries.
+
+**BR-170:** Audit logs should record the responsible user, action, affected record, timestamp, and relevant context.
+
+**BR-171:** Sensitive operations such as financial adjustments, stock adjustments, permission changes, and subscription changes must be auditable.
+
+**BR-172:** Users must not modify or delete audit logs through normal business interfaces.
+
+**BR-173:** API endpoints must enforce authentication and authorization.
+
+**BR-174:** Tenant isolation must be enforced for all tenant-specific API operations.
+
+**BR-175:** Sensitive information must not be exposed in application logs or error responses.
+
+**BR-176:** Business data must be protected against unauthorized access, modification, and deletion.
+
+---
+
+## 18. Data Integrity & Transaction Rules
+
+**BR-177:** Important financial and inventory operations must use database transactions where appropriate.
+
+**BR-178:** A completed sale and its corresponding stock and payment records must remain consistent.
+
+**BR-179:** Purchase receiving and its corresponding stock updates must remain consistent.
+
+**BR-180:** Stock transfers must update both source and destination warehouse records consistently.
+
+**BR-181:** Concurrent transactions must not produce invalid stock balances.
+
+**BR-182:** Duplicate form submissions and repeated API requests must not create duplicate financial or inventory transactions.
+
+**BR-183:** Transaction references must remain traceable throughout the system.
+
+**BR-184:** Historical business records must be retained according to the platform's data retention policy.
+
+---
+
+## 19. General System Rules
+
+**BR-185:** All business dates and timestamps must follow a consistent timezone policy.
+
+**BR-186:** Currency values must use appropriate decimal precision.
+
+**BR-187:** Important business operations must provide clear success or failure feedback.
+
+**BR-188:** Validation errors must explain what needs to be corrected.
+
+**BR-189:** The system must maintain responsive and usable interfaces across supported devices.
+
+**BR-190:** New modules must follow the established tenant isolation, permission, audit, and data integrity rules.
+
+**BR-191:** Future modules must not weaken existing security or business rules.
+
+---
+
+## 20. Future Business Rules
+
+The following areas may receive additional business rules in future development phases:
+
+- Full double-entry accounting
+- Advanced tax and VAT management
+- Automated payment gateway integration
+- Advanced payroll management
+- E-commerce integration
+- Multi-currency support
+- Advanced manufacturing and production
+- Franchise management
+- Advanced approval workflows
+- Automated recurring billing
+- Advanced business intelligence
+
+These features are not automatically included in the MVP.
+
+---
+
+## 21. Document Status
+
+**Document:** Business Rules  
+**Version:** 2.0  
+**Status:** Draft — Pending Final Requirements Approval  
+**Project:** LenDen ERP
+
+This document will be reviewed and finalized before the completion of Phase 01: Project Planning & Requirements.
