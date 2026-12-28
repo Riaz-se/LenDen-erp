@@ -1,496 +1,516 @@
+
 # LenDen ERP
-# Requirements Review Report
+# Requirements Review & Phase 01 Finalization Report
 
 **Project Name:** LenDen ERP  
+**Product Type:** Multi-Tenant SaaS ERP & POS Platform  
+**Target Market:** Retail & Wholesale Businesses  
 **Document Name:** Requirements Review Report  
-**Version:** 1.0  
-**Status:** Draft - Pending Final Approval  
+**Version:** 2.0  
+**Status:** Final — Phase 01 Requirements Baseline Approved  
 **Last Updated:** 28 December 2026
 
 ---
 
-# 1. Introduction
+## 1. Introduction
 
-## 1.1 Purpose
+### 1.1 Purpose
 
-This document summarizes the requirements review for LenDen ERP.
+This document consolidates the requirements review findings, confirmed architecture decisions, business rules, MVP scope, and readiness status of LenDen ERP.
 
-It consolidates the confirmed architecture decisions, identifies important requirements gaps, documents their resolutions, and establishes the baseline for the next development phase.
+Its purpose is to establish a consistent requirements baseline before beginning UI/UX design and subsequent development phases.
 
-## 1.2 Review Objectives
+### 1.2 Project Overview
 
-The objectives of this review are:
+LenDen is a multi-tenant SaaS-based ERP and POS management platform designed primarily for retail and wholesale businesses.
 
-- Validate the consistency of existing requirements documents.
-- Confirm the multi-tenant architecture.
-- Finalize important business and technical decisions.
-- Identify missing functional and non-functional requirements.
-- Establish clear MVP implementation boundaries.
-- Prepare the project for UI/UX design and database architecture.
+The platform will help businesses manage:
 
-## 1.3 Documents Reviewed
+- Products and product categories.
+- Inventory and warehouse operations.
+- Sales and POS transactions.
+- Purchases and supplier management.
+- Customer management.
+- Branches and employees.
+- Basic accounting and expenses.
+- Reports and analytics.
+- Subscription management.
 
-The following documents are included in this review:
+### 1.3 Product Vision
 
-1. BRD.md
-2. USER_ROLES_PERMISSION_MATRIX.md
-3. FRS.md
-4. NFR.md
-5. FEATURE_SPECIFICATION.md
-6. BUSINESS_RULES.md
-7. USER_FLOWS.md
-8. MVP_SCOPE_ACCEPTANCE_CRITERIA.md
+**Tagline:** Smarter Business. Simpler Management.
 
----
+LenDen aims to provide businesses with a centralized, reliable, secure, and easy-to-use platform for managing their daily business operations.
 
-# 2. Confirmed Architecture Decisions
-
-The following decisions have been confirmed by the project owner.
-
-## ADR-001: Database Tenant Architecture
-
-**Decision:** Shared Database + Shared Schema
-
-### Description
-
-All companies will use the same PostgreSQL database and database schema.
-
-Company-specific records will be isolated using a `company_id` relationship.
-
-### Requirements
-
-- Every company-owned record must be associated with a company.
-- Tenant-specific queries must enforce company ownership.
-- Users cannot access another company's records.
-- Tenant isolation must be enforced in backend services and APIs.
-- Database relationships must preserve tenant consistency.
-- Cross-tenant access attempts must be tested.
-
-### Additional Security
-
-PostgreSQL Row-Level Security may be introduced as an additional protection layer.
-
-### Rationale
-
-This architecture provides a simpler and more cost-effective foundation for a growing SaaS platform.
+The product must combine professional UI/UX, practical workflows, reliable business calculations, and maintainable software architecture.
 
 ---
 
-## ADR-002: Negative Stock Policy
+## 2. Confirmed Architecture Decisions
 
-**Decision:** Negative Stock Is Not Allowed
+The following six architecture decisions have been confirmed and accepted as the baseline for the project.
 
-### Description
+### ADR-001: Multi-Tenant Database Architecture
 
-A product's available stock cannot become negative during normal business operations.
+**Decision:** Shared Database + Shared Schema.
 
-### Requirements
+- Multiple independent companies will use the same application infrastructure.
+- Tenant-specific records must be associated with the appropriate `company_id`.
+- Backend services, API endpoints, and database queries must enforce tenant isolation.
+- A company must never access another company's private business data.
+- PostgreSQL Row-Level Security may be considered as an additional security layer.
 
-- Sales cannot exceed available stock.
-- Stock availability must be validated during checkout.
-- Concurrent sales must not oversell available stock.
-- Stock adjustments require appropriate permissions.
-- Unauthorized users cannot bypass stock validation.
-- Stock corrections must generate movement records.
+### ADR-002: Negative Stock Policy
 
-### Rationale
+**Decision:** Negative stock is prohibited.
 
-Preventing negative stock improves inventory accuracy and reduces operational errors.
+- Sales must not reduce available stock below zero.
+- Stock availability must be validated before completing a sale.
+- Concurrent sales must not cause overselling.
+- Inventory updates must maintain consistent stock movement records.
+- Unauthorized stock adjustments must be prevented.
 
----
+### ADR-003: Warehouse Structure
 
-## ADR-003: Warehouse Structure
+**Decision:** Multiple Warehouses per Branch.
 
-**Decision:** Multiple Warehouses per Branch
+- A branch may contain multiple warehouses.
+- Product stock must be tracked separately for each warehouse.
+- Stock transfers must identify their source and destination warehouses.
+- Inventory history must maintain traceable movement records.
+- Warehouse-level access restrictions must be enforced where applicable.
 
-### Description
+### ADR-004: MVP Payment Methods
 
-A branch may contain multiple warehouses.
+**Decision:** Cash, bKash, Nagad, and Bank.
 
-Each warehouse belongs to one company and one branch.
+The MVP will support recording and tracking payments through:
 
-### Requirements
+- Cash
+- bKash
+- Nagad
+- Bank
 
-- A company can create multiple branches.
-- Each branch can contain multiple warehouses.
-- Warehouse records must be associated with their company and branch.
-- Stock must be tracked by warehouse and product.
-- Stock transfers between warehouses must be recorded.
-- Warehouse access must respect user permissions.
+The MVP will support manual payment recording and verification.
 
-### Rationale
+Direct payment gateway and provider API integrations are excluded from the initial MVP.
 
-This structure supports businesses with multiple storage locations and more complex inventory operations.
+### ADR-005: MVP Accounting Scope
 
----
+**Decision:** Basic Income, Expense, Due, and Cash Summary.
 
-## ADR-004: MVP Payment Methods
+The MVP accounting module will include:
 
-**Decision:** Cash + bKash + Nagad + Bank
-
-### Supported Methods
-
-1. Cash
-2. bKash
-3. Nagad
-4. Bank Transfer
-
-### Requirements
-
-- Users can record payments using supported methods.
-- Each payment must be associated with its relevant transaction.
-- Payment amount must be validated.
-- Partial payments must be supported.
-- Multiple payments may be associated with one sale or purchase.
-- Payment references should be stored where applicable.
-- Payment records must preserve transaction history.
-
-### Important Note
-
-Initial payment support means recording and tracking payments.
-
-Direct integration with bKash, Nagad, or banking APIs is not included in the initial MVP.
-
-### Rationale
-
-These methods provide practical payment coverage for the initial target market.
-
----
-
-## ADR-005: MVP Accounting Scope
-
-**Decision:** Basic Income, Expense, Due & Cash Summary
-
-### Included Features
-
-- Income recording.
-- Expense recording.
-- Expense categories.
+- Income records.
+- Expense records.
 - Customer outstanding balances.
 - Supplier outstanding balances.
-- Basic cash summary.
-- Basic financial reports.
-- Payment history.
+- Basic cash summaries.
+- Basic financial reporting.
 
-### Excluded Features
+Full double-entry accounting, general ledger, and advanced financial statements are outside the initial MVP scope.
+
+### ADR-006: Trial Expiry Policy
+
+**Decision:** Read-only Access + Billing Access.
+
+- Every eligible new company receives a 14-day free trial.
+- The trial starts after company onboarding is completed.
+- When the trial expires, write operations must be restricted.
+- Historical business data must remain available.
+- The Business Owner must retain access to subscription and billing functions.
+- Verified subscription payment must restore the applicable access.
+
+---
+
+## 3. Core Architecture Requirements
+
+The following requirements must guide the implementation.
+
+### 3.1 Tenant Isolation
+
+- Every tenant-owned business record must belong to the appropriate company.
+- Tenant ownership must be validated on every relevant request.
+- Querysets and API operations must enforce company-level restrictions.
+- Cross-tenant access attempts must be rejected.
+- Tenant isolation must be covered by automated tests.
+
+### 3.2 Role-Based Access Control
+
+The platform must support the following roles:
+
+1. Platform Super Admin
+2. Business Owner
+3. Business Admin
+4. Branch Manager
+5. Salesperson / Cashier
+6. Inventory Manager
+7. Purchase Manager
+8. Accountant
+9. General Staff
+
+Permissions must support platform, company, branch, warehouse, and applicable record-level restrictions.
+
+Authorization must be enforced on the backend, not only through frontend visibility.
+
+### 3.3 Inventory Integrity
+
+- Stock must be maintained per product and warehouse.
+- Stock changes must generate movement history.
+- Negative stock must be prohibited.
+- Stock transfers must maintain source and destination records.
+- Concurrent stock operations must preserve data consistency.
+- Inventory adjustments must maintain appropriate audit history.
+
+### 3.4 Financial Integrity
+
+- Financial amounts must use appropriate decimal precision.
+- Payments and outstanding balances must remain consistent.
+- Partial and multiple payments must be supported where applicable.
+- Sales returns and refunds must maintain financial history.
+- Critical financial operations must prevent accidental duplicate submissions.
+
+### 3.5 Auditability
+
+Important operations must maintain appropriate audit records, including:
+
+- User and company context.
+- Action performed.
+- Relevant record.
+- Timestamp.
+- Applicable changes.
+- Approval or transaction status where relevant.
+
+Sensitive information must not be exposed through logs.
+
+---
+
+## 4. Requirements Gap Analysis
+
+The requirements review identified important areas that needed explicit clarification or alignment.
+
+| Area | Required Resolution | Final Direction |
+|---|---|---|
+| Multi-Tenant Security | Define tenant isolation | Shared Database + Shared Schema |
+| Inventory Accuracy | Define stock validation | Negative stock prohibited |
+| Warehouse Management | Define stock location | Multiple warehouses per branch |
+| Payment Management | Define MVP payment methods | Cash, bKash, Nagad, Bank |
+| Accounting | Limit MVP accounting complexity | Basic income, expense, due, cash summary |
+| Subscription Expiry | Define expired access | Read-only + Billing Access |
+| Duplicate Transactions | Prevent repeated submissions | Transaction safeguards |
+| Partial Payments | Maintain outstanding balances | Supported |
+| Sales Returns | Preserve inventory and financial history | Authorized return workflow |
+| Purchase Receiving | Support actual received quantities | Partial receiving supported |
+| Supplier Balances | Track outstanding amounts | Supplier due management |
+| Branch Permissions | Restrict branch access | RBAC and branch-level restrictions |
+| Stock Transfers | Track warehouse movements | Source and destination tracking |
+| Audit Logs | Maintain transaction history | Audit logging required |
+| Concurrency | Prevent inconsistent updates | Database transaction and validation controls |
+
+The confirmed decisions and requirements are reflected in the relevant requirements documents.
+
+---
+
+## 5. Business Rules Baseline
+
+The following business rules are established for implementation.
+
+1. Every company must have isolated business data.
+2. Users must only access authorized modules and records.
+3. Branch and warehouse access must respect assigned permissions.
+4. Negative stock is not permitted.
+5. Inventory changes must maintain stock movement history.
+6. Multiple warehouses may exist within a branch.
+7. Sales and purchase operations must preserve transaction consistency.
+8. Partial payments and outstanding balances must be supported.
+9. Sales returns must follow authorized procedures.
+10. Supplier payments must update outstanding supplier balances correctly.
+11. MVP payments must support Cash, bKash, Nagad, and Bank.
+12. Basic accounting must cover income, expenses, dues, and cash summaries.
+13. The free trial lasts 14 days after completed onboarding.
+14. Expired trial access must follow the read-only and billing-access policy.
+15. Important business operations must maintain audit history.
+16. Critical transactions must prevent accidental duplicate submissions.
+
+---
+
+## 6. MVP Scope Confirmation
+
+The initial MVP will prioritize the following modules.
+
+### 6.1 Core MVP Modules
+
+1. Authentication and Registration
+2. Company and Tenant Management
+3. User Roles and Permissions
+4. Branch and Warehouse Management
+5. Product Management
+6. Inventory Management
+7. Purchase Management
+8. POS and Sales Management
+9. Customer Management
+10. Supplier Management
+11. Basic Accounting and Expense Management
+12. Employee Management
+13. Dashboard and Essential Reports
+14. Subscription Management
+15. Platform Super Admin
+16. Audit Logs
+
+### 6.2 MVP Development Priorities
+
+| Priority | Scope |
+|---|---|
+| P0 — Critical | Authentication, tenant isolation, RBAC |
+| P0 — Critical | Products, inventory, warehouse operations |
+| P0 — Critical | POS, sales, checkout, invoices |
+| P0 — Critical | Purchases and supplier management |
+| P1 — High | Customer and employee management |
+| P1 — High | Branch management |
+| P1 — High | Basic accounting and expenses |
+| P1 — High | Essential dashboard and reports |
+| P1 — High | Subscription management |
+| P1 — High | Platform administration and audit logs |
+
+### 6.3 Out of Scope for Initial MVP
+
+The following features may be considered for future releases:
 
 - Full double-entry accounting.
-- General Ledger.
 - Advanced financial statements.
-- Automated tax calculations.
-- Advanced bank reconciliation.
-
-### Requirements
-
-- Financial records must be associated with the correct company.
-- Financial amounts must use decimal precision.
-- Customer and supplier balances must reflect their transactions.
-- Payment and refund records must be traceable.
-- Financial changes must be logged.
-- Reports must use consistent transaction data.
-
-### Rationale
-
-Basic accounting provides essential financial visibility without unnecessarily increasing the initial MVP scope.
+- Direct payment gateway integrations.
+- Automated subscription billing.
+- Native Android and iOS applications.
+- Advanced business intelligence.
+- Industry-specific advanced modules.
+- External accounting software integrations.
 
 ---
 
-## ADR-006: Trial Expiry Policy
+## 7. Non-Functional Requirements Baseline
 
-**Decision:** Read-only + Billing Access
+The platform must follow these quality requirements.
 
-### Description
-
-Every newly registered company receives a 14-day free trial after completing company onboarding.
-
-When the trial expires without an active paid subscription, the company enters restricted read-only mode.
-
-### Requirements
-
-- Trial duration is 14 days.
-- Trial start time must be recorded.
-- Trial expiry time must be calculated correctly.
-- Expired companies cannot create new business transactions.
-- Billing and subscription pages remain accessible to authorized owners.
-- Existing business records remain preserved.
-- Authorized users can view permitted historical information.
-- A verified subscription payment restores normal access.
-
-### Rationale
-
-This policy protects business records while encouraging subscription renewal.
-
----
-
-# 3. Core Architecture Requirements
-
-## 3.1 Multi-Tenant Structure
-
-The platform will follow this conceptual hierarchy:
-
-Platform
-- Companies
-  - Branches
-    - Warehouses
-    - Employees
-    - Inventory
-    - Sales
-    - Purchases
-    - Customers
-    - Suppliers
-    - Financial Records
-
-Platform-level users operate separately from company-level users.
-
-## 3.2 Data Ownership
-
-- Platform records belong to the platform.
-- Company records belong to a specific company.
-- Branch records belong to a company and branch.
-- Warehouse records belong to a specific branch.
-- Business transactions must preserve their company ownership.
-
-## 3.3 Inventory Architecture
-
-Inventory must be tracked independently for each product and warehouse.
-
-The system must maintain:
-
-- Product
-- Warehouse
-- Stock
-- Stock Movement
-- Stock Transfer
-- Stock Adjustment
-
-Product information must not be treated as the sole source of inventory quantity.
-
-## 3.4 Financial Architecture
-
-Financial transactions must maintain their own records.
-
-The system must support:
-
-- Sales Payments
-- Purchase Payments
-- Customer Payments
-- Supplier Payments
-- Expenses
-- Income
-- Refunds
-- Payment References
-
-Historical transactions must not be silently overwritten.
-
----
-
-# 4. Requirements Gap Analysis
-
-The following items require explicit implementation rules or further specification.
-
-| ID | Area | Requirement / Resolution |
-|---|---|---|
-| GAP-001 | Tenant Security | Enforce company-level data isolation |
-| GAP-002 | Inventory | Maintain warehouse-level stock |
-| GAP-003 | Stock Policy | Prevent negative stock |
-| GAP-004 | POS | Prevent duplicate checkout |
-| GAP-005 | Payments | Support partial and multiple payments |
-| GAP-006 | Sales Return | Maintain stock and financial adjustments |
-| GAP-007 | Purchase | Support partial receiving |
-| GAP-008 | Supplier Due | Maintain accurate supplier balances |
-| GAP-009 | Accounting | Define basic income and expense tracking |
-| GAP-010 | Subscription | Apply read-only restrictions after trial expiry |
-| GAP-011 | Audit | Record important business activities |
-| GAP-012 | Branch Security | Enforce branch-level permissions |
-| GAP-013 | Financial Integrity | Preserve transaction history |
-| GAP-014 | Concurrency | Prevent stock overselling during simultaneous sales |
-
----
-
-# 5. Additional Business Rules
-
-The following rules are added to the requirements baseline.
-
-## 5.1 Tenant Rules
-
-- Every company-owned transaction must belong to one company.
-- Users must not be able to change company ownership through client-side input.
-- Company ownership must be validated on the server.
-- Cross-tenant references must be rejected.
-
-## 5.2 Inventory Rules
-
-- Stock must be tracked by warehouse.
-- A stock transfer must record its source and destination warehouses.
-- A transfer must not increase or decrease total company stock.
-- A transfer must not be treated as completed until its required stock movements are recorded.
-- Stock cannot become negative.
-- Stock adjustments require authorized users and an audit record.
-
-## 5.3 Sales Rules
-
-- A completed sale must have a unique invoice number within its company.
-- A completed sale must record its items, quantities, prices, discounts, and payments.
-- Available stock must be checked before confirming a sale.
-- Concurrent sales must not oversell inventory.
-- Duplicate checkout requests must not create duplicate transactions.
-- Sales returns must reference the original sale where applicable.
-
-## 5.4 Payment Rules
-
-- A transaction may have multiple payment records.
-- Partial payment is supported.
-- Payment totals cannot exceed the outstanding amount unless an explicitly supported overpayment or advance-payment workflow is used.
-- Each payment must record its method and transaction reference where applicable.
-- Payment corrections must preserve an audit trail.
-
-## 5.5 Subscription Rules
-
-- A free trial lasts 14 days.
-- Trial expiry must not delete company data.
-- Expired companies enter read-only mode.
-- Billing access remains available to authorized owners.
-- Successful payment verification activates the applicable subscription.
-
----
-
-# 6. Security & Audit Requirements
-
-The following requirements are mandatory for the MVP:
+### 7.1 Security
 
 - Secure authentication.
 - Password hashing.
-- Role-based access control.
-- Company-level tenant isolation.
-- Branch-level access restrictions.
-- Server-side permission validation.
-- Secure password reset.
-- Audit logging for important operations.
-- Financial transaction history.
-- Protection against duplicate requests.
-- Secure handling of environment variables and credentials.
+- Role-based authorization.
+- Tenant data isolation.
+- Branch and warehouse access restrictions.
+- HTTPS in production.
+- Secure configuration and secret management.
+- Appropriate API protection.
 
-Audit records should capture:
+### 7.2 Performance
 
-- Company
-- User
-- Action
-- Target record
-- Timestamp
-- Relevant change information
+- Normal application pages should target a response time within 3 seconds under expected operating conditions.
+- Database queries must be optimized.
+- Product search and POS operations must remain responsive.
+- Large reports may use background processing.
 
-Sensitive information such as passwords and authentication tokens must never be stored in audit logs.
+### 7.3 Reliability
+
+- Critical business transactions must preserve data consistency.
+- Failed operations must not leave inconsistent records.
+- Duplicate submissions must be prevented.
+- Error messages must be understandable without exposing internal technical information.
+
+### 7.4 Usability
+
+- The interface must be clean, modern, and easy to understand.
+- All modules must follow a consistent design system.
+- Forms must provide clear validation feedback.
+- Navigation must be intuitive.
+- POS workflows must prioritize speed and convenience.
+- Desktop, tablet, and mobile layouts must be supported.
+
+### 7.5 Maintainability and Testing
+
+- The application must follow modular architecture.
+- Python and Django coding conventions must be followed.
+- Important business logic must have automated tests.
+- APIs and database structures must be documented.
+- Git and GitHub must be used for version control.
+
+### 7.6 Backup and Recovery
+
+- Production data must have a secure backup strategy.
+- Recovery procedures must be established before production deployment.
+- Backup frequency, retention, RPO, and RTO must be finalized before production release.
 
 ---
 
-# 7. Non-Functional Requirements Review
+## 8. Technology Stack Confirmation
 
-The existing NFR document should be supplemented with measurable targets before production release.
+The following technology stack is established as the project baseline.
 
-The following are proposed initial engineering targets, subject to validation through testing:
-
-| Area | Proposed Target |
+| Area | Technology |
 |---|---|
-| Normal API Response | 95% of requests under 500 ms |
-| Dashboard Loading | Under 3 seconds under agreed test conditions |
-| Availability | 99.5% monthly target |
-| Tenant Isolation | No unauthorized cross-tenant access |
-| Data Integrity | No duplicate financial posting from retry requests |
-| Security | All critical security tests must pass |
-| Backup | Daily automated backup |
-| Recovery | Recovery procedure tested before production |
-| Responsive Design | Desktop, tablet and mobile support |
+| UI/UX Design | Figma |
+| Frontend | HTML5, CSS3, JavaScript |
+| CSS Framework | Bootstrap 5 |
+| Backend | Python, Django |
+| API | Django REST Framework |
+| Database | PostgreSQL |
+| Authentication | Django Authentication, JWT where required |
+| Background Tasks | Celery |
+| Message Broker / Cache | Redis |
+| Charts | Chart.js |
+| PDF Generation | ReportLab |
+| Automated Testing | Pytest |
+| Version Control | Git and GitHub |
+| Containerization | Docker |
+| Deployment | Render / AWS |
 
-Performance targets must be evaluated under documented test conditions and representative workloads.
+Technology changes must be justified by a technical requirement and documented when necessary.
 
 ---
 
-# 8. MVP Scope Confirmation
+## 9. UI/UX Design Direction
 
-The following modules remain within the initial MVP:
+The design phase must translate the approved requirements into a consistent and professional user experience.
 
-1. Authentication & Company Onboarding
-2. Multi-Tenant Architecture
-3. User Roles & Permissions
-4. Product Management
-5. Inventory Management
-6. Purchase Management
-7. POS & Sales
-8. Customer Management
-9. Supplier Management
-10. Basic Accounting & Expenses
-11. Branch Management
-12. Dashboard & Essential Reports
+### 9.1 Brand Identity
+
+**Product Name:** LenDen  
+**Tagline:** Smarter Business. Simpler Management.
+
+The brand identity must use:
+
+- Minimal LenDen wordmark.
+- Deep Navy as the primary brand color.
+- Modern Green as the accent color.
+- Clean and readable typography.
+- Consistent iconography.
+- Professional spacing and component styling.
+
+### 9.2 Design Principles
+
+- Professional and modern visual appearance.
+- Simple navigation and predictable workflows.
+- Clear information hierarchy.
+- Readable tables and dashboards.
+- Consistent buttons, forms, cards, and dialogs.
+- Responsive layouts.
+- Accessible colors and readable text.
+- Meaningful feedback for user actions.
+
+### 9.3 Initial Design Screens
+
+The Figma design phase should cover:
+
+1. Brand and Design System
+2. Authentication Screens
+3. Company Registration and Onboarding
+4. Main Dashboard
+5. Product Management
+6. Inventory and Warehouse Management
+7. POS and Checkout
+8. Purchase Management
+9. Customer and Supplier Management
+10. Employee and Branch Management
+11. Accounting and Expenses
+12. Reports and Analytics
 13. Subscription Management
 14. Platform Super Admin
 
-Advanced accounting, native mobile applications, AI forecasting, automated payroll, and direct payment gateway integrations remain outside the initial MVP.
+Detailed screen priorities and component specifications will be defined during Phase 02.
 
 ---
 
-# 9. Review Findings
+## 10. Requirements Document Alignment
 
-## 9.1 Confirmed
+The following documents establish the Phase 01 requirements baseline.
 
-- Project identity: LenDen.
-- Product type: Multi-Tenant SaaS ERP & POS.
-- Target market: Retail & Wholesale.
-- Database architecture: Shared Database + Shared Schema.
-- Negative stock: Not allowed.
-- Warehouse structure: Multiple Warehouses per Branch.
-- MVP payment methods: Cash, bKash, Nagad, Bank.
-- MVP accounting: Basic Income, Expense, Due & Cash Summary.
-- Trial expiry: Read-only + Billing Access.
-- Trial duration: 14 days.
+| Document | Path | Baseline |
+|---|---|---|
+| Business Requirements Document | `docs/requirements/BRD.md` | Version 0.1 |
+| User Roles & Permission Matrix | `docs/requirements/USER_ROLES_PERMISSION_MATRIX.md` | Version 2.0 |
+| Functional Requirements Specification | `docs/requirements/FRS.md` | Version 2.0 |
+| Non-Functional Requirements | `docs/requirements/NFR.md` | Version 2.0 |
+| Feature Specification | `docs/requirements/FEATURE_SPECIFICATION.md` | Version 2.0 |
+| Business Rules | `docs/requirements/BUSINESS_RULES.md` | Version 2.0 |
+| User Flows & Use Cases | `docs/requirements/USER_FLOWS.md` | Version 1.0 |
+| MVP Scope & Acceptance Criteria | `docs/requirements/MVP_SCOPE_ACCEPTANCE_CRITERIA.md` | Version 2.0 |
+| Requirements Review Report | `docs/requirements/REQUIREMENTS_REVIEW_REPORT.md` | Version 2.0 |
 
-## 9.2 Remaining Work Before Phase 01 Approval
+The documents collectively define the business requirements, functional behavior, quality expectations, permissions, workflows, architecture decisions, and MVP acceptance scope.
 
-- Align the existing Business Rules with the confirmed decisions.
-- Align the FRS with the confirmed payment and inventory rules.
-- Align the MVP document with the final subscription policy.
-- Review permission coverage for all critical operations.
-- Complete the database design requirements.
-- Obtain final requirements approval.
+Their contents must be treated as the baseline for subsequent design and development.
 
 ---
 
-# 10. Phase 02 Readiness
+## 11. Phase 01 Completion Assessment
 
-The following activities will begin only after Phase 01 receives final approval:
+The following activities have been completed for Project Planning and Requirements.
 
-**Phase 02: UI/UX Design with Figma**
+- [x] Project identity and product vision established.
+- [x] Target market confirmed.
+- [x] Multi-tenant SaaS architecture selected.
+- [x] User roles defined.
+- [x] Permission matrix established.
+- [x] Functional requirements documented.
+- [x] Non-functional requirements documented.
+- [x] Feature specifications prepared.
+- [x] Business rules established.
+- [x] Main user workflows documented.
+- [x] MVP scope and acceptance criteria defined.
+- [x] Six major architecture decisions confirmed.
+- [x] Requirements alignment consolidated.
+- [x] UI/UX design direction established.
+- [x] Phase 02 design readiness established.
 
-Planned design areas:
+### Phase 01 Result
 
-- Brand identity and design system.
-- Login and registration.
-- Company onboarding.
-- Dashboard.
-- Sidebar and navigation.
-- Product management.
-- Inventory management.
-- Purchase management.
-- POS interface.
-- Customer and supplier management.
-- Accounting and expenses.
-- Reports.
-- Subscription and billing.
-- Platform Super Admin.
+**Project Planning & Requirements is ready for closure.**
 
-All designs must reflect the approved business workflows and permission structure.
+The approved requirements baseline will guide the next phases.
+
+Any future requirement change that materially affects architecture, MVP scope, business rules, or user workflows must be documented and evaluated before implementation.
 
 ---
 
-# 11. Document Status
+## 12. Next Development Phase
+
+### Phase 02: UI/UX Design with Figma
+
+The next phase will focus on translating the approved requirements into a complete, consistent, and professional interface.
+
+Planned activities:
+
+1. Create the main Figma project.
+2. Establish the LenDen visual design system.
+3. Define colors, typography, spacing, and reusable components.
+4. Design the application layout and navigation.
+5. Create authentication and onboarding screens.
+6. Design the main ERP dashboard.
+7. Design core business module screens.
+8. Design POS and checkout workflows.
+9. Prepare responsive desktop, tablet, and mobile layouts.
+10. Review the final design before frontend implementation.
+
+The next implementation stage will follow the approved workflow:
+
+**Figma Design → HTML/CSS/JavaScript → Django Backend**
+
+No Django implementation should begin before the required design and frontend preparation stages are completed.
+
+---
+
+## 13. Final Status
 
 | Item | Details |
 |---|---|
-| Document | Requirements Review Report |
 | Project | LenDen ERP |
-| Version | 1.0 |
-| Status | Draft - Pending Final Approval |
-| Owner | LenDen ERP Project Team |
-| Last Updated | 28 December 2026 |
+| Current Phase | Phase 01 — Project Planning & Requirements |
+| Requirements Baseline | Finalized |
+| Architecture Decisions | Confirmed |
+| MVP Scope | Established |
+| Design Direction | Established |
+| Next Phase | Phase 02 — UI/UX Design with Figma |
+| Document Version | 2.0 |
+| Document Status | Final — Phase 01 Requirements Baseline Approved |
 
 ---
 
