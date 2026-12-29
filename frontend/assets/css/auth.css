@@ -1,0 +1,476 @@
+
+/* ==========================================
+   LenDen ERP - Authentication Design
+========================================== */
+
+.auth-body {
+    min-height: 100vh;
+    background: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Branding Panel */
+
+.auth-brand-panel {
+    background: #0B1220;
+    color: #FFFFFF;
+    padding: 45px 9%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 197, 94, .12);
+    right: -180px;
+    top: 15%;
+}
+
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 197, 94, .10);
+    right: -105px;
+    top: 25%;
+}
+
+.auth-brand {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.auth-brand span span,
+.auth-mobile-brand span {
+    color: #22C55E;
+}
+
+.auth-brand-content {
+    max-width: 510px;
+    margin: auto 0;
+    position: relative;
+    z-index: 1;
+    padding: 55px 0;
+}
+
+.auth-eyebrow,
+.auth-welcome {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #4ADE80;
+}
+
+.auth-brand-content h1 {
+    font-size: clamp(32px, 3.5vw, 49px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+    margin: 22px 0 18px;
+}
+
+.auth-brand-content h1 span {
+    color: #4ADE80;
+}
+
+.auth-brand-content > p {
+    max-width: 430px;
+    color: #A9B6C8;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.auth-feature-list {
+    display: grid;
+    gap: 23px;
+    margin-top: 45px;
+}
+
+.auth-feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.auth-feature > span {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, .13);
+    color: #4ADE80;
+    flex-shrink: 0;
+}
+
+.auth-feature strong,
+.auth-feature small {
+    display: block;
+}
+
+.auth-feature strong {
+    color: #F8FAFC;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auth-feature small {
+    color: #94A3B8;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.auth-brand-footer {
+    position: relative;
+    z-index: 1;
+    color: #64748B;
+    font-size: 10px;
+}
+
+/* Login Form Panel */
+
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 30px;
+    background: #FFFFFF;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-mobile-brand {
+    display: none;
+}
+
+.auth-heading {
+    margin-bottom: 35px;
+}
+
+.auth-heading .auth-welcome {
+    color: #15803D;
+}
+
+.auth-heading h2 {
+    color: #0F172A;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 13px 0 9px;
+}
+
+.auth-heading p {
+    color: #64748B;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Form Fields */
+
+.auth-field {
+    margin-bottom: 22px;
+}
+
+.auth-field label {
+    display: block;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.auth-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-label-row a {
+    color: #15803D;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-input-wrapper {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 0 14px;
+    transition: .2s ease;
+}
+
+.auth-input-wrapper:focus-within {
+    border-color: #15803D;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, .09);
+}
+
+.auth-input-wrapper > i {
+    color: #94A3B8;
+    font-size: 16px;
+}
+
+.auth-input-wrapper input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #0F172A;
+    font-size: 11px;
+    font-family: inherit;
+}
+
+.auth-input-wrapper input::placeholder {
+    color: #B0BAC8;
+}
+
+.password-toggle {
+    border: 0;
+    background: transparent;
+    color: #94A3B8;
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* Remember Me */
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    margin: 4px 0 25px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748B;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 15px;
+    height: 15px;
+    accent-color: #15803D;
+}
+
+/* Submit Button */
+
+.auth-submit-btn {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #15803D;
+    border: 1px solid #15803D;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.auth-submit-btn:hover {
+    background: #166534;
+    box-shadow: 0 7px 18px rgba(21, 128, 61, .18);
+}
+
+.auth-submit-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.auth-message {
+    font-size: 11px;
+    margin-top: 12px;
+    text-align: center;
+    color: #DC2626;
+}
+
+/* Register Link */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 30px 0 20px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #E2E8F0;
+}
+
+.auth-divider span {
+    color: #94A3B8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.auth-register-text {
+    color: #64748B;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.auth-register-text a {
+    color: #15803D;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-register-text a:hover,
+.auth-label-row a:hover {
+    text-decoration: underline;
+}
+
+.auth-security-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: #94A3B8;
+    font-size: 9px;
+    margin-top: 35px;
+}
+
+.auth-security-note i {
+    color: #15803D;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .auth-layout {
+        grid-template-columns: .85fr 1.15fr;
+    }
+
+    .auth-brand-panel {
+        padding: 35px 7%;
+    }
+
+    .auth-brand-content h1 {
+        font-size: 35px;
+    }
+
+    .auth-form-panel {
+        padding: 40px 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand-panel {
+        display: none;
+    }
+
+    .auth-form-panel {
+        min-height: 100vh;
+        padding: 35px 22px;
+    }
+
+    .auth-form-container {
+        max-width: 430px;
+    }
+
+    .auth-mobile-brand {
+        display: block;
+        margin-bottom: 55px;
+    }
+
+    .auth-mobile-brand a {
+        color: #0B1220;
+        text-decoration: none;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .auth-heading h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .auth-form-panel {
+        padding: 25px 17px;
+    }
+
+    .auth-mobile-brand {
+        margin-bottom: 40px;
+    }
+}
+.auth-brand img,
+.auth-mobile-brand img {
+    display: block;
+    width: 175px;
+    height: 55px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.auth-mobile-brand img {
+    width: 145px;
+    height: 45px;
+}
+.auth-message {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.auth-message.error {
+    color: #dc2626;
+}
+
+.auth-message.success {
+    color: #15803d;
+}
+
+.auth-message.info {
+    color: #2563eb;
+}

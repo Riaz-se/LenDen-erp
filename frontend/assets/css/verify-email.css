@@ -1,0 +1,434 @@
+
+/* =========================================
+   LenDen ERP - Email Verification Page
+========================================= */
+
+.verify-page {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Manrope', sans-serif;
+    background: #ffffff;
+}
+
+/* Left Branding Panel */
+
+.verify-page .auth-brand-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 55px 7%;
+    background: #0B1220;
+    color: #ffffff;
+}
+
+.verify-page .auth-brand-content {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 110px);
+}
+
+.verify-page .auth-brand img {
+    display: block;
+    width: 175px;
+    height: 55px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.verify-page .auth-brand-message {
+    margin: auto 0;
+    padding: 55px 0;
+}
+
+.verify-page .auth-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #22C55E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.verify-page .auth-brand-message h1 {
+    max-width: 500px;
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-size: clamp(36px, 4.2vw, 55px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.verify-page .auth-brand-message h1 span {
+    display: block;
+    color: #22C55E;
+}
+
+.verify-page .auth-brand-message > p {
+    max-width: 440px;
+    margin-bottom: 30px;
+    color: #A8B2C3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.verify-page .auth-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.verify-page .auth-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #DCE4EF;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verify-page .auth-feature-item i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22C55E;
+    font-size: 16px;
+}
+
+.verify-page .auth-brand-footer {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.verify-page .auth-brand-footer p {
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.verify-page .auth-brand-footer span {
+    color: #8490A3;
+    font-size: 10px;
+}
+
+/* Right Verification Panel */
+
+.verify-page .auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 55px 8%;
+    background: #ffffff;
+    overflow-y: auto;
+}
+
+.verify-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Verification Icon */
+
+.verify-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+    background: #ECFDF3;
+    color: #15803D;
+    font-size: 30px;
+}
+
+/* Heading */
+
+.verify-heading {
+    margin-bottom: 28px;
+}
+
+.verify-heading .auth-eyebrow {
+    margin-bottom: 12px;
+}
+
+.verify-heading h2 {
+    margin-bottom: 12px;
+    color: #0B1220;
+    font-size: clamp(28px, 3vw, 35px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -1.2px;
+}
+
+.verify-heading p {
+    margin-bottom: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Instruction Box */
+
+.verify-instruction {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 19px;
+    margin-bottom: 25px;
+    border: 1px solid #DCEFE3;
+    border-radius: 13px;
+    background: #F5FBF7;
+}
+
+.verify-instruction-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 16px;
+}
+
+.verify-instruction h3 {
+    margin: 1px 0 7px;
+    color: #17452A;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.verify-instruction p {
+    margin-bottom: 0;
+    color: #64796B;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Resend Button */
+
+.verify-wrapper .auth-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 11px;
+    background: #15803D;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.verify-wrapper .auth-submit-btn:hover {
+    background: #116B32;
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.2);
+    transform: translateY(-2px);
+}
+
+.verify-wrapper .auth-submit-btn:active {
+    transform: translateY(0);
+}
+
+.verify-wrapper .auth-submit-btn:focus-visible {
+    outline: 3px solid rgba(21, 128, 61, 0.3);
+    outline-offset: 3px;
+}
+
+/* Message */
+
+.verify-wrapper .auth-message {
+    min-height: 0;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.verify-wrapper .auth-message:empty {
+    display: none;
+}
+
+.verify-wrapper .auth-message.error {
+    color: #DC2626;
+}
+
+.verify-wrapper .auth-message.success {
+    color: #15803D;
+}
+
+.verify-wrapper .auth-message.info {
+    color: #2563EB;
+}
+
+/* Back to Login */
+
+.verify-back-link {
+    margin-top: 27px;
+    text-align: center;
+}
+
+.verify-back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.verify-back-link a:hover {
+    color: #15803D;
+}
+
+.verify-back-link a i {
+    font-size: 15px;
+}
+
+/* Security Note */
+
+.verify-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid #EEF1F5;
+    color: #8793A5;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.verify-security-note i {
+    color: #15803D;
+    font-size: 14px;
+}
+
+/* Mobile Brand */
+
+.verify-page .auth-mobile-brand {
+    display: none;
+}
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 1000px) {
+    .verify-page .auth-brand-panel {
+        padding: 45px 6%;
+    }
+
+    .verify-page .auth-form-panel {
+        padding: 45px 6%;
+    }
+
+    .verify-page .auth-brand-message h1 {
+        font-size: 39px;
+    }
+}
+
+@media (max-width: 900px) {
+    .verify-page {
+        display: flex !important;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .verify-page .auth-brand-panel {
+        display: none;
+    }
+
+    .verify-page .auth-form-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 35px 24px;
+    }
+
+    .verify-page .auth-mobile-brand {
+        display: block;
+        width: 100%;
+        max-width: 440px;
+        margin-bottom: 45px;
+    }
+
+    .verify-page .auth-mobile-brand img {
+        display: block;
+        width: 145px;
+        height: 45px;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .verify-icon {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 22px;
+        font-size: 25px;
+    }
+
+    .verify-security-note {
+        margin-top: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .verify-page .auth-form-panel {
+        padding: 28px 22px;
+    }
+
+    .verify-page .auth-mobile-brand {
+        margin-bottom: 38px;
+    }
+
+    .verify-heading h2 {
+        font-size: 28px;
+    }
+
+    .verify-instruction {
+        padding: 15px;
+        gap: 11px;
+    }
+
+    .verify-wrapper .auth-submit-btn {
+        min-height: 52px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .verify-page .auth-form-panel {
+        padding: 25px 17px;
+    }
+
+    .verify-heading h2 {
+        font-size: 25px;
+    }
+}
