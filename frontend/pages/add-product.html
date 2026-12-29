@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | LenDen ERP</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/products.css">
+    <link rel="stylesheet" href="../assets/css/add-product.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="../index.html" class="brand">
+                <img src="../assets/images/lenden-logo.png" alt="LenDen Logo" class="brand-logo">
+            </a>
+
+            <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Business Selector -->
+        <div class="business-selector">
+            <div class="business-avatar">
+                <i class="bi bi-shop"></i>
+            </div>
+
+            <div class="business-info">
+                <strong>ABC Traders</strong>
+                <span>Main Branch</span>
+            </div>
+
+            <i class="bi bi-chevron-expand business-chevron"></i>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <span class="nav-section-label">WORKSPACE</span>
+
+            <a href="../index.html" class="nav-item">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-item active">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-cart3"></i>
+                <span>Sales & POS</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-boxes"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bag-check"></i>
+                <span>Purchases</span>
+            </a>
+
+            <span class="nav-section-label">MANAGEMENT</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-cash-stack"></i>
+                <span>Expenses</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-calculator"></i>
+                <span>Accounting</span>
+            </a>
+
+            <span class="nav-section-label">ANALYTICS</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+            <span class="nav-section-label">SYSTEM</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-plan">
+                <div class="plan-icon">
+                    <i class="bi bi-gem"></i>
+                </div>
+
+                <div>
+                    <strong>Free Trial</strong>
+                    <span>14 days remaining</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">RI</div>
+
+                <div class="user-info">
+                    <strong>Riazul Islam</strong>
+                    <span>Business Owner</span>
+                </div>
+
+                <button type="button" class="user-menu-btn" aria-label="User menu">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="breadcrumb-area">
+                    <span>Products</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Add Product</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button type="button" class="topbar-icon-btn" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="topbar-user-avatar">RI</div>
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <section class="add-product-page">
+
+            <!-- Heading -->
+            <div class="add-product-heading">
+
+                <div>
+                    <div class="page-eyebrow">
+                        <i class="bi bi-box-seam"></i>
+                        PRODUCT MANAGEMENT
+                    </div>
+
+                    <h1>Add New Product</h1>
+
+                    <p>Create and organize a new product in your business catalog.</p>
+                </div>
+
+                <a href="products.html" class="back-products-btn">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Products
+                </a>
+
+            </div>
+
+            <!-- Product Form -->
+            <form id="addProductForm" novalidate>
+
+                <div class="add-product-layout">
+
+                    <!-- Left Column -->
+                    <div class="add-product-main">
+
+                        <!-- Basic Information -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-green">
+                                    <i class="bi bi-info-circle"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Basic Information</h2>
+                                    <p>Enter the essential details of your product.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-field full-width">
+                                    <label for="productName">Product Name <span>*</span></label>
+                                    <input type="text" id="productName" name="productName" placeholder="e.g. Premium Basmati Rice" required>
+                                    <small>Enter a clear and recognizable product name.</small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="productSKU">SKU <span>*</span></label>
+                                    <input type="text" id="productSKU" name="sku" placeholder="e.g. PRD-0001" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="productBarcode">Barcode</label>
+                                    <div class="input-with-icon">
+                                        <input type="text" id="productBarcode" name="barcode" placeholder="Enter barcode">
+                                        <i class="bi bi-upc-scan"></i>
+                                    </div>
+                                </div>
+
+                                <div class="form-field full-width">
+                                    <label for="productDescription">Description</label>
+                                    <textarea id="productDescription" name="description" rows="4" placeholder="Write a short description about this product..."></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Category & Brand -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-blue">
+                                    <i class="bi bi-tags"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Category & Brand</h2>
+                                    <p>Organize your product for easier management.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+                                    <label for="productCategory">Category <span>*</span></label>
+                                    <select id="productCategory" name="category" required>
+                                        <option value="">Select category</option>
+                                        <option value="grocery">Grocery</option>
+                                        <option value="beverages">Beverages</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="clothing">Clothing</option>
+                                        <option value="personal-care">Personal Care</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="productBrand">Brand</label>
+
+                                    <div class="brand-combobox" id="brandCombobox">
+                                        <input
+                                            type="text"
+                                            id="productBrand"
+                                            name="brand"
+                                            placeholder="Select or enter brand name"
+                                            maxlength="100"
+                                            autocomplete="off"
+                                            aria-haspopup="listbox"
+                                            aria-expanded="false"
+                                        >
+
+                                        <div
+                                            class="brand-dropdown"
+                                            id="brandDropdown"
+                                            role="listbox"
+                                            hidden
+                                        >
+                                            <button
+                                                type="button"
+                                                class="brand-option"
+                                                data-value="No Brand"
+                                                role="option"
+                                            >
+                                                No Brand
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <small>Select No Brand or enter your own brand name.</small>
+                                </div>
+
+
+                                <div class="form-field">
+                                    <label for="productUnit">Unit <span>*</span></label>
+                                    <select id="productUnit" name="unit" required>
+                                        <option value="">Select unit</option>
+                                        <option value="piece">Piece (pcs)</option>
+                                        <option value="kg">Kilogram (kg)</option>
+                                        <option value="gram">Gram (g)</option>
+                                        <option value="liter">Liter (L)</option>
+                                        <option value="ml">Milliliter (ml)</option>
+                                        <option value="box">Box</option>
+                                        <option value="pack">Pack</option>
+                                        <option value="dozen">Dozen</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="productType">Product Type</label>
+                                    <select id="productType" name="productType">
+                                        <option value="standard">Standard Product</option>
+                                        <option value="service">Service</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-orange">
+                                    <i class="bi bi-currency-exchange"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Pricing Information</h2>
+                                    <p>Set purchase and selling prices for this product.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+                                    <label for="purchasePrice">Purchase Price (৳) <span>*</span></label>
+                                    <div class="input-prefix">
+                                        <span>৳</span>
+                                        <input type="number" id="purchasePrice" name="purchasePrice" min="0" step="0.01" placeholder="0.00" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="sellingPrice">Selling Price (৳) <span>*</span></label>
+                                    <div class="input-prefix">
+                                        <span>৳</span>
+                                        <input type="number" id="sellingPrice" name="sellingPrice" min="0" step="0.01" placeholder="0.00" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="wholesalePrice">Wholesale Price (৳)</label>
+                                    <div class="input-prefix">
+                                        <span>৳</span>
+                                        <input type="number" id="wholesalePrice" name="wholesalePrice" min="0" step="0.01" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="taxRate">Tax Rate (%)</label>
+                                    <div class="input-suffix">
+                                        <input type="number" id="taxRate" name="taxRate" min="0" max="100" step="0.01" placeholder="0">
+                                        <span>%</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Inventory -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-purple">
+                                    <i class="bi bi-boxes"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Inventory Information</h2>
+                                    <p>Configure opening stock and inventory alerts.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+                                    <label for="openingStock">Opening Stock</label>
+                                    <input type="number" id="openingStock" name="openingStock" min="0" step="0.01" placeholder="0">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="minimumStock">Minimum Stock Alert</label>
+                                    <input type="number" id="minimumStock" name="minimumStock" min="0" step="0.01" placeholder="5">
+                                    <small>Get notified when stock reaches this level.</small>
+                                </div>
+
+                                <div class="form-field full-width">
+                                    <label for="productWarehouse">Warehouse</label>
+                                    <select id="productWarehouse" name="warehouse">
+                                        <option value="main-warehouse">Main Warehouse</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="inventory-notice">
+                                <i class="bi bi-shield-check"></i>
+                                <span>Stock quantities cannot be negative. Inventory tracking will be connected during backend integration.</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="add-product-side">
+
+                        <!-- Product Image -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-pink">
+                                    <i class="bi bi-image"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Product Image</h2>
+                                    <p>Upload a clear product photo.</p>
+                                </div>
+                            </div>
+
+                            <label for="productImage" class="product-upload-area" id="productUploadArea">
+
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <div class="upload-icon">
+                                        <i class="bi bi-cloud-arrow-up"></i>
+                                    </div>
+
+                                    <strong>Upload Product Image</strong>
+                                    <span>Click to browse or drag and drop</span>
+                                    <small>PNG, JPG or WEBP (Max 5MB)</small>
+                                </div>
+
+                                <img src="" alt="Product preview" id="productImagePreview" class="product-image-preview">
+
+                            </label>
+
+                            <input type="file" id="productImage" name="productImage" accept="image/png,image/jpeg,image/webp" hidden>
+
+                            <button type="button" id="removeProductImage" class="remove-image-btn" hidden>
+                                <i class="bi bi-trash"></i>
+                                Remove Image
+                            </button>
+
+                        </div>
+
+                        <!-- Product Status -->
+                        <div class="form-section-card">
+
+                            <div class="form-section-heading">
+                                <div class="section-icon section-icon-green">
+                                    <i class="bi bi-toggle-on"></i>
+                                </div>
+
+                                <div>
+                                    <h2>Product Status</h2>
+                                    <p>Control product availability.</p>
+                                </div>
+                            </div>
+
+                            <div class="status-option">
+
+                                <div>
+                                    <strong>Active Product</strong>
+                                    <span>Make this product available for sales.</span>
+                                </div>
+
+                                <label class="custom-switch">
+                                    <input type="checkbox" id="productActive" name="isActive" checked>
+                                    <span></span>
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Form Information -->
+                        <div class="product-help-card">
+                            <div class="help-icon">
+                                <i class="bi bi-lightbulb"></i>
+                            </div>
+
+                            <strong>Product Management Tip</strong>
+
+                            <p>Use unique SKUs for every product to make inventory tracking and sales management easier.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Form Actions -->
+                <div class="add-product-actions">
+
+                    <a href="products.html" class="cancel-product-btn">
+                        Cancel
+                    </a>
+
+                    <button type="reset" class="reset-product-btn">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="save-product-btn">
+                        <i class="bi bi-check2-circle"></i>
+                        Save Product
+                    </button>
+
+                </div>
+
+                <div id="productFormMessage" class="product-form-message" role="status" aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/add-product.js"></script>
+
+</body>
+</html>
