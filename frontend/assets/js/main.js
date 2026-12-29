@@ -14,8 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <aside class="sidebar" id="sidebar">
 
                 <div class="brand">
-                    <div class="brand-mark">L</div>
-                    <span>Len<span class="brand-green">Den</span></span>
+                    <img
+                        src="assets/images/lenden-logo.png"
+                        alt="LenDen Logo"
+                        class="brand-logo"
+                    >
                 </div>
 
                 <div class="workspace">

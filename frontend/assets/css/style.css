@@ -938,3 +938,16 @@ p {
         gap: 7px;
     }
 }
+.brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 155px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+}
