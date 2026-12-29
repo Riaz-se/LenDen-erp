@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage product categories and brands in LenDen ERP.">
+
+    <title>Categories & Brands | LenDen ERP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/products.css">
+    <link rel="stylesheet" href="../assets/css/categories-brands.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="../index.html" class="brand">
+                <img src="../assets/images/lenden-logo.png" alt="LenDen Logo" class="brand-logo">
+            </a>
+
+            <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="business-selector">
+            <div class="business-icon">AB</div>
+            <div class="business-info">
+                <strong>ABC Traders</strong>
+                <span>Main Branch</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <span class="nav-section-label">WORKSPACE</span>
+
+            <a href="../index.html" class="nav-item">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-item active">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-cart3"></i>
+                <span>POS & Sales</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-boxes"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bag"></i>
+                <span>Purchases</span>
+            </a>
+
+            <span class="nav-section-label">MANAGEMENT</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-calculator"></i>
+                <span>Accounting</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bar-chart"></i>
+                <span>Reports</span>
+            </a>
+
+            <span class="nav-section-label">SYSTEM</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="trial-info">
+                <i class="bi bi-clock-history"></i>
+                <div>
+                    <strong>Free Trial</strong>
+                    <span>14 days remaining</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">RI</div>
+                <div class="user-info">
+                    <strong>Riazul Islam</strong>
+                    <span>Business Owner</span>
+                </div>
+                <i class="bi bi-three-dots"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h1>Categories & Brands</h1>
+                    <p>Organize your products with categories and brands.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button type="button" class="topbar-icon-btn">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="user-avatar">RI</div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-content categories-brands-page">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Product Organization</h2>
+                    <p>Manage categories and brands for your business.</p>
+                </div>
+
+                <a href="add-product.html" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Product
+                </a>
+            </div>
+
+            <div class="management-tabs">
+
+                <button type="button" class="management-tab active" id="categoryTab">
+                    <i class="bi bi-grid"></i>
+                    Categories
+                    <span>0</span>
+                </button>
+
+                <button type="button" class="management-tab" id="brandTab">
+                    <i class="bi bi-tags"></i>
+                    Brands
+                    <span>0</span>
+                </button>
+
+            </div>
+
+            <!-- Categories Panel -->
+
+            <section class="management-panel" id="categoriesPanel">
+
+                <div class="management-toolbar">
+
+                    <div>
+                        <h3>All Categories</h3>
+                        <p>Manage your product categories.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="addCategoryBtn">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Category
+                    </button>
+
+                </div>
+
+                <div class="management-filters">
+
+                    <div class="management-search">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="search"
+                            id="categorySearch"
+                            placeholder="Search categories..."
+                        >
+                    </div>
+
+                    <select id="categoryStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="management-table-wrapper">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTableBody">
+
+                            <tr>
+                                <td colspan="5" class="management-empty">
+                                    No categories added yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Brands Panel -->
+
+            <section class="management-panel" id="brandsPanel" hidden>
+
+                <div class="management-toolbar">
+
+                    <div>
+                        <h3>All Brands</h3>
+                        <p>Manage your product brands.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="addBrandBtn">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Brand
+                    </button>
+
+                </div>
+
+                <div class="management-filters">
+
+                    <div class="management-search">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="search"
+                            id="brandSearch"
+                            placeholder="Search brands..."
+                        >
+                    </div>
+
+                    <select id="brandStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="management-table-wrapper">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Brand Name</th>
+                                <th>Description</th>
+                                <th>Products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="brandTableBody">
+
+                            <tr>
+                                <td colspan="5" class="management-empty">
+                                    No brands added yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div class="management-note">
+                <i class="bi bi-info-circle"></i>
+                <p>Category and brand data will be permanently stored and linked to your business after backend integration.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/categories-brands.js"></script>
+
+</body>
+</html>
