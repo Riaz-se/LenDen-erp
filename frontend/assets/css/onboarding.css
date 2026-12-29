@@ -1,0 +1,704 @@
+
+/* =========================================
+   LenDen ERP - Business Onboarding
+========================================= */
+
+.onboarding-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #0b1220;
+    font-family: "Manrope", sans-serif;
+}
+
+/* Header */
+.onboarding-header {
+    height: 78px;
+    padding: 0 6%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.onboarding-brand img {
+    display: block;
+    width: 155px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.onboarding-header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.setup-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.setup-label i {
+    color: #15803d;
+    margin-right: 5px;
+}
+
+.exit-setup {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.exit-setup:hover {
+    color: #15803d;
+}
+
+/* Main Container */
+.onboarding-container {
+    width: 100%;
+    max-width: 1050px;
+    padding: 45px 25px 25px;
+    margin: 0 auto;
+}
+
+/* Progress Heading */
+.onboarding-progress-section {
+    margin-bottom: 30px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+.progress-eyebrow {
+    display: block;
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.progress-heading h1 {
+    color: #0b1220;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.progress-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.progress-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.progress-counter strong {
+    color: #15803d;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.progress-counter span {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Progress Bar */
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background: #e5eaf0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #15803d, #22c55e);
+    border-radius: 20px;
+    transition: width 0.35s ease;
+}
+
+/* Step Navigation */
+.onboarding-steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.onboarding-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+    min-width: 105px;
+    color: #94a3b8;
+    transition: color 0.2s;
+}
+
+.step-number {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    border: 1px solid #dce3ec;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transition: all 0.25s;
+}
+
+.onboarding-step span {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.onboarding-step.active {
+    color: #15803d;
+}
+
+.onboarding-step.active .step-number {
+    color: #ffffff;
+    background: #15803d;
+    border-color: #15803d;
+    box-shadow: 0 5px 14px rgba(21, 128, 61, 0.18);
+}
+
+.onboarding-step.completed {
+    color: #15803d;
+}
+
+.onboarding-step.completed .step-number {
+    color: #ffffff;
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.step-connector {
+    height: 1px;
+    flex: 1;
+    background: #dce3ec;
+    margin-top: 21px;
+    min-width: 15px;
+}
+
+/* Form Card */
+.onboarding-card {
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 17px;
+    padding: 36px 38px 25px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.035);
+}
+
+/* Form Steps */
+.onboarding-form-step {
+    display: none;
+    animation: onboardingFade 0.3s ease;
+}
+
+.onboarding-form-step.active {
+    display: block;
+}
+
+@keyframes onboardingFade {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Step Heading */
+.form-step-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-step-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #ecfdf3;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.form-step-heading h2 {
+    color: #0b1220;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.form-step-heading p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Form Fields */
+.onboarding-card .form-label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.onboarding-card .form-label span {
+    color: #dc2626;
+}
+
+.onboarding-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #0b1220;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.onboarding-input::placeholder {
+    color: #a0aab8;
+}
+
+.onboarding-input:focus {
+    border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.09);
+    outline: none;
+}
+
+.onboarding-input.is-invalid {
+    border-color: #dc2626;
+}
+
+.onboarding-input.is-valid {
+    border-color: #16a34a;
+}
+
+textarea.onboarding-input {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Branch Information */
+.branch-info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    margin-bottom: 23px;
+}
+
+.branch-info-banner i {
+    color: #2563eb;
+    font-size: 17px;
+    margin-top: 1px;
+}
+
+.branch-info-banner p {
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Free Trial Card */
+.trial-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    margin-top: 25px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 12px;
+}
+
+.trial-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.trial-info-card h3 {
+    color: #166534;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 1px 0 6px;
+}
+
+.trial-info-card p {
+    color: #4b6b55;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Confirmation */
+.setup-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.setup-confirmation input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: #15803d;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.setup-confirmation label {
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+/* Form Footer */
+.onboarding-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 24px;
+    margin-top: 30px;
+    border-top: 1px solid #edf0f4;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+#stepIndicator {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Buttons */
+.btn-back,
+.btn-next,
+.btn-finish {
+    min-height: 44px;
+    padding: 0 19px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-back {
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #dce3ec;
+}
+
+.btn-back:hover:not(:disabled) {
+    color: #0b1220;
+    background: #f8fafc;
+}
+
+.btn-back:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-next,
+.btn-finish {
+    color: #ffffff;
+    background: #15803d;
+    border: 1px solid #15803d;
+}
+
+.btn-next:hover,
+.btn-finish:hover {
+    background: #166534;
+    border-color: #166534;
+    transform: translateY(-1px);
+}
+
+/* Feedback */
+.onboarding-message {
+    display: none;
+    padding: 12px 14px;
+    margin-top: 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.onboarding-message.error {
+    display: block;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.onboarding-message.success {
+    display: block;
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.onboarding-message.info {
+    display: block;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+/* Footer */
+.onboarding-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 0;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.onboarding-footer i {
+    color: #15803d;
+    margin-right: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .onboarding-header {
+        padding: 0 22px;
+    }
+
+    .onboarding-container {
+        padding: 35px 20px 20px;
+    }
+
+    .onboarding-card {
+        padding: 28px 24px 22px;
+    }
+
+    .progress-heading h1 {
+        font-size: 25px;
+    }
+
+    .onboarding-step {
+        min-width: 75px;
+    }
+
+    .onboarding-step span {
+        font-size: 9px;
+    }
+
+    .step-number {
+        width: 39px;
+        height: 39px;
+        font-size: 15px;
+    }
+
+    .step-connector {
+        margin-top: 19px;
+    }
+}
+
+@media (max-width: 520px) {
+    .onboarding-header {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    .onboarding-brand img {
+        width: 125px;
+        height: 42px;
+    }
+
+    .onboarding-header-right {
+        gap: 12px;
+    }
+
+    .setup-label {
+        display: none;
+    }
+
+    .onboarding-container {
+        padding: 28px 14px 15px;
+    }
+
+    .progress-heading {
+        align-items: flex-start;
+    }
+
+    .progress-heading h1 {
+        font-size: 21px;
+    }
+
+    .progress-heading p {
+        font-size: 11px;
+    }
+
+    .progress-counter strong {
+        font-size: 20px;
+    }
+
+    .onboarding-steps {
+        gap: 4px;
+    }
+
+    .onboarding-step {
+        min-width: 0;
+        flex: 1;
+        gap: 7px;
+    }
+
+    .onboarding-step span {
+        font-size: 8px;
+        white-space: normal;
+    }
+
+    .step-number {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+    }
+
+    .step-connector {
+        min-width: 5px;
+        margin-top: 17px;
+    }
+
+    .onboarding-card {
+        padding: 23px 17px 18px;
+        border-radius: 13px;
+    }
+
+    .form-step-heading {
+        gap: 11px;
+        margin-bottom: 24px;
+    }
+
+    .form-step-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 18px;
+    }
+
+    .form-step-heading h2 {
+        font-size: 16px;
+    }
+
+    .form-step-heading p {
+        font-size: 10px;
+    }
+
+    .onboarding-form-footer {
+        align-items: flex-start;
+    }
+
+    .footer-right {
+        gap: 8px;
+    }
+
+    #stepIndicator {
+        display: none;
+    }
+
+    .btn-back,
+    .btn-next,
+    .btn-finish {
+        min-height: 42px;
+        padding: 0 13px;
+        font-size: 10px;
+    }
+
+    .onboarding-footer {
+        flex-direction: column;
+        text-align: center;
+        font-size: 9px;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    .progress-heading h1 {
+        font-size: 19px;
+    }
+
+    .onboarding-card {
+        padding: 20px 13px 16px;
+    }
+
+    .onboarding-step span {
+        font-size: 7px;
+    }
+
+    .btn-back,
+    .btn-next,
+    .btn-finish {
+        padding: 0 10px;
+        font-size: 9px;
+    }
+}

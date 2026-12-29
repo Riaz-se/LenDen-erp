@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Setup | LenDen ERP</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/onboarding.css">
+</head>
+
+<body>
+
+<main class="onboarding-page">
+
+    <!-- Header -->
+    <header class="onboarding-header">
+        <a href="../index.html" class="onboarding-brand">
+            <img src="../assets/images/lenden-logo1.png" alt="LenDen Logo">
+        </a>
+
+        <div class="onboarding-header-right">
+            <span class="setup-label">
+                <i class="bi bi-shield-check"></i>
+                Secure Business Setup
+            </span>
+
+            <a href="login.html" class="exit-setup">
+                Exit Setup
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="onboarding-container">
+
+        <!-- Progress Section -->
+        <div class="onboarding-progress-section">
+
+            <div class="progress-heading">
+                <div>
+                    <span class="progress-eyebrow">BUSINESS ONBOARDING</span>
+                    <h1>Let's set up your business</h1>
+                    <p>Complete a few steps to personalize your LenDen workspace.</p>
+                </div>
+
+                <div class="progress-counter">
+                    <strong id="progressPercentage">0%</strong>
+                    <span>Completed</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Step Navigation -->
+            <div class="onboarding-steps">
+
+                <div class="onboarding-step active" data-step="1">
+                    <div class="step-number">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <span>Business Info</span>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="onboarding-step" data-step="2">
+                    <div class="step-number">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <span>Address</span>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="onboarding-step" data-step="3">
+                    <div class="step-number">
+                        <i class="bi bi-shop"></i>
+                    </div>
+                    <span>First Branch</span>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="onboarding-step" data-step="4">
+                    <div class="step-number">
+                        <i class="bi bi-sliders"></i>
+                    </div>
+                    <span>Preferences</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="onboarding-card">
+
+            <form id="onboardingForm" novalidate>
+
+                <!-- Step 1: Business Information -->
+                <div class="onboarding-form-step active" data-form-step="1">
+
+                    <div class="form-step-heading">
+                        <div class="form-step-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+
+                        <div>
+                            <h2>Tell us about your business</h2>
+                            <p>Start with some basic information about your company.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="businessName" class="form-label">
+                                Business Name <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="businessName"
+                                name="business_name"
+                                placeholder="e.g. ABC Traders"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="businessType" class="form-label">
+                                Business Type <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="businessType"
+                                name="business_type"
+                                required
+                            >
+                                <option value="">Select business type</option>
+                                <option value="retail">Retail</option>
+                                <option value="wholesale">Wholesale</option>
+                                <option value="both">Retail & Wholesale</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="industry" class="form-label">
+                                Industry <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="industry"
+                                name="industry"
+                                required
+                            >
+                                <option value="">Select industry</option>
+                                <option value="grocery">Grocery & Supermarket</option>
+                                <option value="fashion">Fashion & Clothing</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="pharmacy">Pharmacy</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="hardware">Hardware & Construction</option>
+                                <option value="general">General Trading</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="businessEmail" class="form-label">
+                                Business Email
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control onboarding-input"
+                                id="businessEmail"
+                                name="business_email"
+                                placeholder="business@example.com"
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="businessPhone" class="form-label">
+                                Business Phone <span>*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                class="form-control onboarding-input"
+                                id="businessPhone"
+                                name="business_phone"
+                                placeholder="+880 1XXXXXXXXX"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Step 2: Business Address -->
+                <div class="onboarding-form-step" data-form-step="2">
+
+                    <div class="form-step-heading">
+                        <div class="form-step-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+
+                        <div>
+                            <h2>Where is your business located?</h2>
+                            <p>Add your primary business address.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="addressLine" class="form-label">
+                                Street Address <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="addressLine"
+                                name="address"
+                                placeholder="House, road, area or street"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="country" class="form-label">
+                                Country <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="country"
+                                name="country"
+                                required
+                            >
+                                <option value="">Select country</option>
+                                <option value="BD">Bangladesh</option>
+                                <option value="IN">India</option>
+                                <option value="US">United States</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">
+                                City <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="city"
+                                name="city"
+                                placeholder="e.g. Dhaka"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="state" class="form-label">
+                                State / Division
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="state"
+                                name="state"
+                                placeholder="e.g. Dhaka Division"
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="postalCode" class="form-label">
+                                Postal Code
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="postalCode"
+                                name="postal_code"
+                                placeholder="e.g. 1207"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Step 3: First Branch -->
+                <div class="onboarding-form-step" data-form-step="3">
+
+                    <div class="form-step-heading">
+                        <div class="form-step-icon">
+                            <i class="bi bi-shop"></i>
+                        </div>
+
+                        <div>
+                            <h2>Set up your first branch</h2>
+                            <p>Create your primary operational location.</p>
+                        </div>
+                    </div>
+
+                    <div class="branch-info-banner">
+                        <i class="bi bi-info-circle"></i>
+                        <p>
+                            Every business needs at least one branch.
+                            You can add more branches later from your workspace.
+                        </p>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="branchName" class="form-label">
+                                Branch Name <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="branchName"
+                                name="branch_name"
+                                placeholder="e.g. Main Branch"
+                                value="Main Branch"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="branchPhone" class="form-label">
+                                Branch Phone
+                            </label>
+
+                            <input
+                                type="tel"
+                                class="form-control onboarding-input"
+                                id="branchPhone"
+                                name="branch_phone"
+                                placeholder="+880 1XXXXXXXXX"
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="warehouseName" class="form-label">
+                                Default Warehouse Name <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control onboarding-input"
+                                id="warehouseName"
+                                name="warehouse_name"
+                                placeholder="e.g. Main Warehouse"
+                                value="Main Warehouse"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-12">
+                            <label for="branchAddress" class="form-label">
+                                Branch Address
+                            </label>
+
+                            <textarea
+                                class="form-control onboarding-input"
+                                id="branchAddress"
+                                name="branch_address"
+                                rows="3"
+                                placeholder="Enter branch address"
+                            ></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Step 4: Business Preferences -->
+                <div class="onboarding-form-step" data-form-step="4">
+
+                    <div class="form-step-heading">
+                        <div class="form-step-icon">
+                            <i class="bi bi-sliders"></i>
+                        </div>
+
+                        <div>
+                            <h2>Customize your workspace</h2>
+                            <p>Choose the settings that work best for your business.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="currency" class="form-label">
+                                Currency <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="currency"
+                                name="currency"
+                                required
+                            >
+                                <option value="BDT" selected>BDT — Bangladeshi Taka (৳)</option>
+                                <option value="USD">USD — US Dollar ($)</option>
+                                <option value="INR">INR — Indian Rupee (₹)</option>
+                                <option value="EUR">EUR — Euro (€)</option>
+                                <option value="GBP">GBP — British Pound (£)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="timezone" class="form-label">
+                                Timezone <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="timezone"
+                                name="timezone"
+                                required
+                            >
+                                <option value="Asia/Dhaka" selected>Asia/Dhaka (UTC+06:00)</option>
+                                <option value="Asia/Kolkata">Asia/Kolkata (UTC+05:30)</option>
+                                <option value="Asia/Dubai">Asia/Dubai (UTC+04:00)</option>
+                                <option value="Europe/London">Europe/London</option>
+                                <option value="America/New_York">America/New_York</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="dateFormat" class="form-label">
+                                Date Format <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="dateFormat"
+                                name="date_format"
+                                required
+                            >
+                                <option value="DD-MM-YYYY" selected>DD-MM-YYYY</option>
+                                <option value="MM-DD-YYYY">MM-DD-YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="language" class="form-label">
+                                Workspace Language <span>*</span>
+                            </label>
+
+                            <select
+                                class="form-select onboarding-input"
+                                id="language"
+                                name="language"
+                                required
+                            >
+                                <option value="en" selected>English</option>
+                                <option value="bn">বাংলা (Bangla)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="trial-info-card">
+                        <div class="trial-icon">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <div>
+                            <h3>Your 14-day free trial is ready!</h3>
+                            <p>
+                                Explore LenDen ERP features during your trial.
+                                No payment information is required for this setup.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="setup-confirmation">
+                        <input
+                            type="checkbox"
+                            id="confirmSetup"
+                            name="confirm_setup"
+                            required
+                        >
+
+                        <label for="confirmSetup">
+                            I confirm that the information provided above is accurate.
+                        </label>
+                    </div>
+
+                </div>
+
+
+                <!-- Navigation Buttons -->
+                <div class="onboarding-form-footer">
+
+                    <button
+                        type="button"
+                        class="btn-back"
+                        id="prevStepBtn"
+                        disabled
+                    >
+                        <i class="bi bi-arrow-left"></i>
+                        Back
+                    </button>
+
+                    <div class="footer-right">
+                        <span id="stepIndicator">Step 1 of 4</span>
+
+                        <button
+                            type="button"
+                            class="btn-next"
+                            id="nextStepBtn"
+                        >
+                            Continue
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn-finish"
+                            id="finishSetupBtn"
+                        >
+                            Complete Setup
+                            <i class="bi bi-check-circle"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="onboardingMessage" class="onboarding-message" role="status" aria-live="polite"></div>
+
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="onboarding-footer">
+            <span>© 2026 LenDen ERP. All rights reserved.</span>
+
+            <span>
+                <i class="bi bi-lock-fill"></i>
+                Your business information is protected.
+            </span>
+        </footer>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/onboarding.js"></script>
+
+</body>
+</html>
