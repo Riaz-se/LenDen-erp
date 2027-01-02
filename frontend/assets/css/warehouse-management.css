@@ -1,0 +1,584 @@
+
+/* =====================================
+   LenDen ERP - Warehouse Management
+===================================== */
+
+.warehouse-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.warehouse-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+}
+
+.warehouse-summary-card .summary-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 22px;
+    border-radius: 10px;
+}
+
+.warehouse-summary-card .active-icon {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.warehouse-summary-card .branch-icon {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.warehouse-summary-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.warehouse-summary-card h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* Warehouse Panel */
+
+.warehouse-panel {
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.warehouse-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.warehouse-panel-header h2 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.warehouse-panel-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Toolbar */
+
+.warehouse-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+}
+
+.warehouse-search {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+.warehouse-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.warehouse-search input,
+.warehouse-toolbar select {
+    height: 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.warehouse-search input {
+    width: 100%;
+    padding: 0 14px 0 38px;
+}
+
+.warehouse-toolbar select {
+    min-width: 145px;
+    padding: 0 12px;
+}
+
+.warehouse-search input:focus,
+.warehouse-toolbar select:focus {
+    border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.08);
+}
+
+/* Table */
+
+.warehouse-table {
+    margin: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.warehouse-table thead th {
+    padding: 14px 24px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-top: 1px solid #eef2f6;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.warehouse-table tbody td {
+    padding: 17px 24px;
+    color: #475569;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.warehouse-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.warehouse-table tbody tr:hover {
+    background: #fafcfb;
+}
+
+/* Warehouse Name */
+
+.warehouse-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.warehouse-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f0fdf4;
+    color: #15803d;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.warehouse-name strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.warehouse-name span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Status */
+
+.warehouse-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.warehouse-status.active {
+    color: #15803d;
+    background: #ecfdf3;
+}
+
+.warehouse-status.inactive {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+/* Action */
+
+.warehouse-action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.warehouse-action-btn:hover {
+    color: #15803d;
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+
+/* Empty State */
+
+.warehouse-empty-state {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.warehouse-empty-state[hidden] {
+    display: none !important;
+}
+
+.warehouse-empty-state > i {
+    display: block;
+    color: #94a3b8;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.warehouse-empty-state h3 {
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.warehouse-empty-state p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Footer */
+
+.warehouse-table-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #eef2f6;
+}
+
+.warehouse-table-footer span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Note */
+
+.warehouse-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 13px 16px;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.warehouse-note i {
+    color: #15803d;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+
+    .warehouse-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .warehouse-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .warehouse-summary-card {
+        padding: 17px;
+    }
+
+    .warehouse-panel-header {
+        padding: 18px;
+    }
+
+    .warehouse-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 18px;
+    }
+
+    .warehouse-search {
+        width: 100%;
+    }
+
+    .warehouse-toolbar select {
+        width: 100%;
+    }
+
+    .warehouse-table thead th,
+    .warehouse-table tbody td {
+        padding: 13px 16px;
+    }
+
+    .warehouse-table-footer {
+        padding: 14px 18px;
+    }
+
+}
+
+/* =====================================
+   Add Warehouse Modal
+===================================== */
+
+.warehouse-modal {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.15);
+}
+
+.warehouse-modal .modal-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.warehouse-modal .modal-title {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.warehouse-modal-subtitle {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.warehouse-modal .modal-body {
+    padding: 22px 24px;
+}
+
+.warehouse-form-group {
+    margin-bottom: 18px;
+}
+
+.warehouse-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.warehouse-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.warehouse-form-group label span {
+    color: #dc2626;
+}
+
+.warehouse-form-group .form-control,
+.warehouse-form-group .form-select {
+    min-height: 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.warehouse-form-group textarea.form-control {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.warehouse-form-group .form-control:focus,
+.warehouse-form-group .form-select:focus {
+    border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.08);
+}
+
+.warehouse-modal .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #eef2f6;
+    gap: 8px;
+}
+
+.warehouse-modal .modal-footer .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+
+    .warehouse-modal .modal-header,
+    .warehouse-modal .modal-body,
+    .warehouse-modal .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+}
+/* =====================================
+   Warehouse Action Dropdown
+===================================== */
+
+.warehouse-action-menu {
+    min-width: 150px;
+    padding: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.10);
+}
+
+.warehouse-action-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.warehouse-action-menu .dropdown-item i {
+    font-size: 14px;
+}
+
+.warehouse-action-menu .dropdown-item:hover {
+    background: #f1f5f9;
+}
+
+.warehouse-action-menu .dropdown-item.text-danger:hover {
+    background: #fef2f2;
+    color: #dc2626 !important;
+}
+
+/* =====================================
+   Warehouse Action Button
+===================================== */
+
+.warehouse-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.warehouse-action-btn:hover,
+.warehouse-action-btn[aria-expanded="true"] {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #15803d;
+}
+
+.warehouse-action-btn i {
+    font-size: 17px;
+}
+
+/* =====================================
+   Delete Confirmation Modal
+===================================== */
+
+#deleteWarehouseModal .modal-body {
+    padding: 22px 24px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#deleteWarehouseModal .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #eef2f6;
+    gap: 8px;
+}
+
+#deleteWarehouseModal .modal-footer .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#deleteWarehouseModal .btn-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+#deleteWarehouseModal .btn-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* =====================================
+   Responsive Action Menu
+===================================== */
+
+@media (max-width: 576px) {
+
+    .warehouse-action-menu {
+        min-width: 135px;
+    }
+
+    #deleteWarehouseModal .modal-body,
+    #deleteWarehouseModal .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+}
