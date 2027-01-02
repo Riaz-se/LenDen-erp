@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track stock movements across warehouses in LenDen ERP.">
+
+    <title>Stock Movements | LenDen ERP</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/products.css">
+    <link rel="stylesheet" href="../assets/css/stock-movements.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="../index.html" class="brand">
+                <img src="../assets/images/lenden-logo.png" alt="LenDen Logo" class="brand-logo">
+            </a>
+
+            <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="business-selector">
+            <div class="business-avatar">
+                <i class="bi bi-shop"></i>
+            </div>
+
+            <div class="business-info">
+                <strong>ABC Traders</strong>
+                <span>Main Branch</span>
+            </div>
+
+            <i class="bi bi-chevron-expand business-chevron"></i>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <span class="nav-section-label">WORKSPACE</span>
+
+            <a href="../index.html" class="nav-item">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-item">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+
+            <!-- Inventory -->
+            <div class="nav-group">
+
+                <button type="button"
+                        class="nav-item nav-toggle active"
+                        id="inventoryMenuToggle"
+                        aria-expanded="true">
+
+                    <i class="bi bi-boxes"></i>
+                    <span>Inventory</span>
+                    <i class="bi bi-chevron-down nav-chevron"></i>
+                </button>
+
+                <div class="nav-submenu" id="inventorySubmenu">
+
+                    <a href="inventory.html" class="nav-subitem">
+                        Inventory Overview
+                    </a>
+
+                    <a href="stock-levels.html" class="nav-subitem">
+                        Stock Levels
+                    </a>
+
+                    <a href="warehouse-management.html" class="nav-subitem">
+                        Warehouse Management
+                    </a>
+
+                    <a href="stock-movements.html" class="nav-subitem active">
+                        Stock Movements
+                    </a>
+
+                    <a href="stock-adjustment.html" class="nav-subitem">
+                        Stock Adjustment
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-cart3"></i>
+                <span>Sales &amp; POS</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bag-check"></i>
+                <span>Purchases</span>
+            </a>
+
+            <span class="nav-section-label">MANAGEMENT</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-cash-stack"></i>
+                <span>Expenses</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-calculator"></i>
+                <span>Accounting</span>
+            </a>
+
+            <span class="nav-section-label">ANALYTICS</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+            <span class="nav-section-label">SYSTEM</span>
+
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-plan">
+                <div class="plan-icon">
+                    <i class="bi bi-gem"></i>
+                </div>
+
+                <div>
+                    <strong>Free Trial</strong>
+                    <span>14 days remaining</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">RI</div>
+
+                <div class="user-info">
+                    <strong>Riazul Islam</strong>
+                    <span>Business Owner</span>
+                </div>
+
+                <button type="button" class="user-menu-btn" aria-label="User menu">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="breadcrumb-area">
+                    <span>Inventory</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Stock Movements</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button type="button" class="topbar-icon-btn" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-divider"></div>
+
+                <div class="topbar-profile">
+                    <div class="user-avatar">RI</div>
+
+                    <div class="topbar-user-info">
+                        <strong>Riazul Islam</strong>
+                        <span>Owner</span>
+                    </div>
+
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content stock-movements-page">
+
+            <!-- Heading -->
+            <section class="movements-heading">
+
+                <div>
+                    <div class="page-eyebrow">
+                        <i class="bi bi-arrow-left-right"></i>
+                        INVENTORY MANAGEMENT
+                    </div>
+
+                    <h1>Stock Movements</h1>
+
+                    <p>
+                        Track stock in, stock out and transfers
+                        across your warehouses.
+                    </p>
+                </div>
+
+                <button type="button" class="movement-export-btn" id="exportMovementsBtn">
+                    <i class="bi bi-download"></i>
+                    Export Report
+                </button>
+
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="movement-summary-grid">
+
+                <article class="movement-summary-card">
+                    <div class="movement-summary-icon movement-icon-blue">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+
+                    <span>Total Movements</span>
+                    <strong id="totalMovements">128</strong>
+                    <small>Recorded stock transactions</small>
+                </article>
+
+                <article class="movement-summary-card">
+                    <div class="movement-summary-icon movement-icon-green">
+                        <i class="bi bi-box-arrow-in-down"></i>
+                    </div>
+
+                    <span>Stock In</span>
+                    <strong id="stockInCount">56</strong>
+                    <small>Incoming stock records</small>
+                </article>
+
+                <article class="movement-summary-card">
+                    <div class="movement-summary-icon movement-icon-orange">
+                        <i class="bi bi-box-arrow-up"></i>
+                    </div>
+
+                    <span>Stock Out</span>
+                    <strong id="stockOutCount">42</strong>
+                    <small>Outgoing stock records</small>
+                </article>
+
+                <article class="movement-summary-card">
+                    <div class="movement-summary-icon movement-icon-purple">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+
+                    <span>Stock Transfers</span>
+                    <strong id="stockTransferCount">30</strong>
+                    <small>Warehouse transfer records</small>
+                </article>
+
+            </section>
+
+            <!-- Movement History -->
+            <section class="movements-panel">
+
+                <div class="movements-panel-header">
+
+                    <div>
+                        <h2>Movement History</h2>
+                        <p>View and track all inventory transactions.</p>
+                    </div>
+
+                </div>
+
+                <!-- Filters -->
+                <div class="movement-filter-bar">
+
+                    <div class="movement-search-box">
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="movementSearch"
+                            placeholder="Search product, SKU or reference..."
+                        >
+                    </div>
+
+                    <select id="movementTypeFilter" aria-label="Filter by movement type">
+                        <option value="">All Movement Types</option>
+                        <option value="Stock In">Stock In</option>
+                        <option value="Stock Out">Stock Out</option>
+                        <option value="Transfer">Transfer</option>
+                    </select>
+
+                    <select id="movementWarehouseFilter" aria-label="Filter by warehouse">
+                        <option value="">All Warehouses</option>
+                        <option value="Main Warehouse">Main Warehouse</option>
+                        <option value="Secondary Warehouse">Secondary Warehouse</option>
+                        <option value="Retail Store">Retail Store</option>
+                    </select>
+
+                    <button type="button" id="resetMovementFilters" class="movement-reset-btn">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset
+                    </button>
+
+                </div>
+
+                <!-- Table -->
+                <div class="movement-table-wrapper">
+
+                    <table class="movement-table">
+
+                        <thead>
+                            <tr>
+                                <th>REFERENCE</th>
+                                <th>PRODUCT</th>
+                                <th>TYPE</th>
+                                <th>WAREHOUSE</th>
+                                <th>QUANTITY</th>
+                                <th>DATE</th>
+                                <th>PERFORMED BY</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="movementTableBody">
+
+                            <tr data-type="Stock In" data-warehouse="Main Warehouse">
+                                <td><strong class="movement-reference">MOV-0001</strong></td>
+                                <td>
+                                    <div class="movement-product">
+                                        <strong>Premium Green Tea</strong>
+                                        <span>PRD-1001</span>
+                                    </div>
+                                </td>
+                                <td><span class="movement-type-badge movement-type-in">Stock In</span></td>
+                                <td>Main Warehouse</td>
+                                <td><strong class="quantity-in">+100</strong></td>
+                                <td>02 Jan 2027</td>
+                                <td>Riazul Islam</td>
+                            </tr>
+
+                            <tr data-type="Stock Out" data-warehouse="Retail Store">
+                                <td><strong class="movement-reference">MOV-0002</strong></td>
+                                <td>
+                                    <div class="movement-product">
+                                        <strong>Wireless Headphones</strong>
+                                        <span>PRD-1002</span>
+                                    </div>
+                                </td>
+                                <td><span class="movement-type-badge movement-type-out">Stock Out</span></td>
+                                <td>Retail Store</td>
+                                <td><strong class="quantity-out">-5</strong></td>
+                                <td>02 Jan 2027</td>
+                                <td>Sales Team</td>
+                            </tr>
+
+                            <tr data-type="Transfer" data-warehouse="Secondary Warehouse">
+                                <td><strong class="movement-reference">MOV-0003</strong></td>
+                                <td>
+                                    <div class="movement-product">
+                                        <strong>Smart Watch Series 8</strong>
+                                        <span>PRD-1004</span>
+                                    </div>
+                                </td>
+                                <td><span class="movement-type-badge movement-type-transfer">Transfer</span></td>
+                                <td>Secondary Warehouse</td>
+                                <td><strong class="quantity-transfer">20</strong></td>
+                                <td>01 Jan 2027</td>
+                                <td>Inventory Manager</td>
+                            </tr>
+
+                            <tr data-type="Stock In" data-warehouse="Main Warehouse">
+                                <td><strong class="movement-reference">MOV-0004</strong></td>
+                                <td>
+                                    <div class="movement-product">
+                                        <strong>Premium Travel Bag</strong>
+                                        <span>PRD-1005</span>
+                                    </div>
+                                </td>
+                                <td><span class="movement-type-badge movement-type-in">Stock In</span></td>
+                                <td>Main Warehouse</td>
+                                <td><strong class="quantity-in">+50</strong></td>
+                                <td>01 Jan 2027</td>
+                                <td>Riazul Islam</td>
+                            </tr>
+
+                            <tr data-type="Stock Out" data-warehouse="Secondary Warehouse">
+                                <td><strong class="movement-reference">MOV-0005</strong></td>
+                                <td>
+                                    <div class="movement-product">
+                                        <strong>Classic Leather Wallet</strong>
+                                        <span>PRD-1003</span>
+                                    </div>
+                                </td>
+                                <td><span class="movement-type-badge movement-type-out">Stock Out</span></td>
+                                <td>Secondary Warehouse</td>
+                                <td><strong class="quantity-out">-3</strong></td>
+                                <td>31 Dec 2026</td>
+                                <td>Sales Team</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="movement-empty-state" id="movementEmptyState" hidden>
+                        <i class="bi bi-search"></i>
+                        <strong>No movements found</strong>
+                        <span>Try changing your search or filter criteria.</span>
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="movement-table-footer">
+
+                    <span id="movementResultCount">Showing 5 movements</span>
+
+                    <div class="movement-pagination">
+                        <button type="button" disabled aria-label="Previous page">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+
+                        <span>1</span>
+
+                        <button type="button" disabled aria-label="Next page">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Information Note -->
+            <div class="movement-info-note">
+                <i class="bi bi-info-circle"></i>
+
+                <span>
+                    Movement information shown here is sample data.
+                    Live stock movements will be connected with the Django backend.
+                </span>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/stock-movements.js"></script>
+
+</body>
+</html>

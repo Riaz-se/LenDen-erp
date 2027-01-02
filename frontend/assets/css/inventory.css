@@ -1,0 +1,682 @@
+
+/* =========================================
+   LenDen ERP - Inventory Overview
+========================================= */
+
+.inventory-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Page Heading */
+
+.inventory-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.inventory-page-heading h1 {
+    margin: 8px 0 6px;
+    color: #0f172a;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.inventory-page-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inventory-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inventory-heading-actions .btn-outline-custom,
+.inventory-heading-actions .btn-primary-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Summary Cards */
+
+.inventory-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.inventory-summary-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inventory-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.inventory-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 19px;
+}
+
+.inventory-summary-card .summary-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.inventory-summary-card .icon-blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.inventory-summary-card .icon-green {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.inventory-summary-card .icon-orange {
+    color: #d97706;
+    background: #fffbeb;
+}
+
+.inventory-summary-card .icon-red {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.inventory-summary-card .summary-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.inventory-summary-card .summary-value {
+    display: block;
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.inventory-summary-card .summary-caption {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.inventory-summary-card .summary-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #15803d;
+    background: #f0fdf4;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.inventory-summary-card .status-warning {
+    color: #b45309;
+    background: #fffbeb;
+}
+
+.inventory-summary-card .status-danger {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* Overview Grid */
+
+.inventory-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* Common Panel */
+
+.inventory-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.inventory-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.inventory-panel-header h2 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.inventory-panel-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.inventory-more-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 7px;
+}
+
+/* Stock Health */
+
+.stock-health-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 25px;
+    min-height: 190px;
+}
+
+.stock-health-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.stock-health-ring {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #16a34a 0% 95.03%,
+        #f59e0b 95.03% 98.40%,
+        #ef4444 98.40% 100%
+    );
+    position: relative;
+}
+
+.stock-health-ring::before {
+    content: "";
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.stock-health-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stock-health-center strong {
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.stock-health-center span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.stock-health-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 130px;
+}
+
+.stock-legend-item {
+    display: grid;
+    grid-template-columns: 9px 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.legend-green {
+    background: #16a34a;
+}
+
+.legend-orange {
+    background: #f59e0b;
+}
+
+.legend-red {
+    background: #ef4444;
+}
+
+.stock-legend-item span:nth-child(2) {
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.stock-legend-item strong {
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Warehouse Overview */
+
+.inventory-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #15803d;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.inventory-text-link:hover {
+    color: #166534;
+}
+
+.warehouse-overview-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.warehouse-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.warehouse-overview-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.warehouse-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.warehouse-blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.warehouse-green {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.warehouse-purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.warehouse-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.warehouse-details strong {
+    overflow: hidden;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.warehouse-details span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.warehouse-stock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: auto;
+}
+
+.warehouse-stock strong {
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.warehouse-stock span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* Stock Movements */
+
+.inventory-movements-panel {
+    padding-bottom: 12px;
+}
+
+.inventory-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.inventory-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.inventory-table thead th {
+    padding: 12px 13px;
+    color: #94a3b8;
+    background: #f8fafc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.inventory-table thead th:first-child {
+    border-radius: 7px 0 0 7px;
+}
+
+.inventory-table thead th:last-child {
+    border-radius: 0 7px 7px 0;
+}
+
+.inventory-table tbody td {
+    padding: 15px 13px;
+    color: #64748b;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.inventory-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.inventory-product-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inventory-product-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.product-green {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.product-blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.product-purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.inventory-product-cell div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inventory-product-cell strong {
+    color: #334155;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.inventory-product-cell span {
+    color: #94a3b8;
+    font-size: 9px;
+}
+
+.movement-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.movement-in {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.movement-out {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.movement-transfer {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.movement-quantity {
+    font-weight: 800;
+}
+
+.quantity-positive {
+    color: #15803d !important;
+}
+
+.quantity-negative {
+    color: #dc2626 !important;
+}
+
+/* Page Note */
+
+.inventory-page-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 13px 15px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.inventory-page-note i {
+    margin-top: 1px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .inventory-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stock-health-content {
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .inventory-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .inventory-page {
+        gap: 18px;
+    }
+
+    .inventory-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inventory-page-heading h1 {
+        font-size: 24px;
+    }
+
+    .inventory-heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .inventory-heading-actions .btn-outline-custom,
+    .inventory-heading-actions .btn-primary-custom {
+        flex: 1;
+        padding: 0 10px;
+        font-size: 10px;
+    }
+
+    .inventory-summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .inventory-summary-card {
+        padding: 14px;
+    }
+
+    .inventory-summary-card .summary-value {
+        font-size: 20px;
+    }
+
+    .inventory-summary-card .summary-caption {
+        font-size: 9px;
+    }
+
+    .inventory-panel {
+        padding: 16px;
+    }
+
+    .stock-health-content {
+        flex-direction: column;
+        padding: 5px 0 10px;
+    }
+
+    .stock-health-legend {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .inventory-panel-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .inventory-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   Inventory Sidebar Dropdown
+===================================== */
+
+.nav-toggle {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    width: 100%;
+}
+
+.nav-toggle .nav-chevron {
+    margin-left: auto;
+    transition: transform 0.25s ease;
+}
+
+.nav-toggle[aria-expanded="false"] .nav-chevron {
+    transform: rotate(-90deg);
+}
+
+.nav-submenu[hidden] {
+    display: none !important;
+}
